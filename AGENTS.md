@@ -5,6 +5,9 @@
 - `npm start`: serves the last build on port 7104.
 - `npm run lint`: checks the format with Prettier, then the code with ESLint. It changes no files, and warnings fail it.
 - `npm run lint:fix`: formats the files and applies ESLint's automatic fixes. It fails if any problem needs a manual fix.
+- `npm run typecheck`: generates the Next.js route types, then checks the types.
+- `npm test`: runs the tests once with Vitest. To run one file, use `npm test -- <path>`. Each test file sits next to the file it tests, as `<name>.test.tsx` or `<name>.test.ts`.
+- `npm run check`: runs `lint`, `typecheck`, `test`, and `build` in that order, and stops at the first failure. CI runs the same command, so run it before you open or update a PR.
 
 ## Workflow
 
