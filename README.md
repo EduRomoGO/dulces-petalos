@@ -4,7 +4,7 @@ Aplicación web del catálogo de plantas de la floristería Dulces Pétalos, con
 
 ## Arranque
 
-Necesitas Node 24, la versión que fija `.nvmrc`. Si usas [nvm](https://github.com/nvm-sh/nvm), ejecuta `nvm install` en la raíz del repositorio para instalarla y activarla.
+Necesitas Node 26, la versión que fija `.nvmrc`. Si usas [nvm](https://github.com/nvm-sh/nvm), ejecuta `nvm install` en la raíz del repositorio para instalarla y activarla.
 
 1. Instala las dependencias:
 
