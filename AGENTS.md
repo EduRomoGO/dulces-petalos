@@ -3,6 +3,8 @@
 - `npm run dev`: development server on port 7104.
 - `npm run build`: type check and production build. Next.js rewrites `tsconfig.json` when a setting it needs is missing.
 - `npm start`: serves the last build on port 7104.
+- `npm run lint`: checks the format with Prettier, then the code with ESLint. It changes no files, and warnings fail it.
+- `npm run lint:fix`: formats the files and applies ESLint's automatic fixes. It fails if any problem needs a manual fix.
 
 ## Workflow
 
