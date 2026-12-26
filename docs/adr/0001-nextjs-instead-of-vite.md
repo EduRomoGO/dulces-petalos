@@ -1,15 +1,15 @@
-# Next.js con App Router en lugar de React con Vite
+# Next.js with the App Router instead of React with Vite
 
-La aplicación es el catálogo público de una floristería, que se difunde mediante buscadores y enlaces compartidos. Por tanto, se usa Next.js con App Router: el servidor pide los datos y entrega el HTML de cada producto con su contenido y sus metadatos.
+The application is the public catalog of a flower shop, which people reach through search engines and shared links. Therefore, it uses Next.js with the App Router: the server requests the data and returns the HTML of each product with its content and metadata.
 
-## Alternativas consideradas
+## Considered options
 
-| Criterio | Next.js (elegida) | React con Vite |
+| Criterion | Next.js (chosen) | React with Vite |
 |---|---|---|
-| ⭐ Qué recibe un buscador o una red social al pedir la página de un producto (un catálogo comercial se difunde por esas vías) | **HTML con el nombre, el precio y los metadatos del producto, porque los datos se piden en el servidor.** | Un documento vacío con los mismos metadatos en todos los productos, hasta que se ejecuta el JavaScript. |
-| Piezas que hay que entender para mantener dos vistas de solo lectura | ⚠️ Componentes de servidor y de cliente, y caché en el servidor: un error de límite entre ambos rompe la página. *Mitigación:* las páginas pedirán los datos y los pasarán a componentes sin acceso a la API. | **Solo código de navegador, con un modelo de ejecución único.** |
-| Cómo se consume la API con su certificado caducado | ⚠️ Requiere una excepción en el servidor y una ruta propia para las imágenes. *Mitigación:* ambas se limitarán al dominio de la API y se retirarán cuando se renueve el certificado. | **El proxy de desarrollo resuelve datos e imágenes con una opción, aunque solo en local.** |
+| ⭐ What a search engine or a social network receives when it requests a product page (a commercial catalog spreads through those channels) | **HTML with the name, the price, and the metadata of the product, because the server requests the data.** | An empty document with the same metadata for every product, until the JavaScript runs. |
+| Concepts a developer must understand to maintain two read-only views | ⚠️ Server and client components, and a server cache: a mistake at the boundary between them breaks the page. *Mitigation:* the pages will request the data and pass it to components that have no access to the API. | **Browser code only, with a single execution model.** |
+| How the application consumes the API while its certificate is expired | ⚠️ It needs an exception on the server and a dedicated route for the images. *Mitigation:* both will be limited to the API domain and removed when the certificate is renewed. | **The development proxy handles data and images with one option, although only locally.** |
 
-## Consecuencias
+## Consequences
 
-La ventaja depende de que los datos se pidan en componentes de servidor. Si una página los pidiera desde el navegador, el HTML inicial llegaría sin productos y se perdería el motivo de esta elección.
+The advantage depends on requesting the data in server components. If a page requested it from the browser, the initial HTML would arrive without products and the reason for this choice would be lost.

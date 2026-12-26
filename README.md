@@ -1,33 +1,33 @@
 # Dulces Pétalos
 
-Aplicación web del catálogo de plantas de la floristería Dulces Pétalos, construida con Next.js y TypeScript. Por ahora solo contiene la página inicial.
+Web application for the plant catalog of the Dulces Pétalos flower shop, built with Next.js and TypeScript. For now, it only contains the home page.
 
-## Arranque
+## Getting started
 
-Necesitas Node 26, la versión que fija `.nvmrc`. Si usas [nvm](https://github.com/nvm-sh/nvm), ejecuta `nvm install` en la raíz del repositorio para instalarla y activarla.
+You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` at the root of the repository to install and activate it.
 
-1. Instala las dependencias:
+1. Install the dependencies:
 
    ```bash
    npm ci
    ```
 
-2. Arranca el servidor de desarrollo:
+2. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-3. Abre <http://localhost:7104>. Verás el título «Dulces Pétalos».
+3. Open <http://localhost:7104>. The page shows the heading "Dulces Pétalos".
 
-## Órdenes
+## Commands
 
-| Orden | Función |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Arranca el servidor de desarrollo en el puerto 7104. |
-| `npm run build` | Comprueba los tipos y genera la versión de producción. |
-| `npm start` | Sirve en el puerto 7104 la versión generada con `npm run build`. |
+| `npm run dev` | Starts the development server on port 7104. |
+| `npm run build` | Checks the types and creates the production build. |
+| `npm start` | Serves the build created by `npm run build` on port 7104. |
 
-## Documentación
+## Documentation
 
-- [Decisiones de arquitectura](docs/adr/)
+- [Architecture decisions](docs/adr/)

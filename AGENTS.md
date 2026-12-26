@@ -11,6 +11,10 @@ TypeScript stays below 6.1 until `typescript-eslint` supports a later version.
 - Each ticket gets its own branch and its own PR.
 - PRs are integrated with squash merge (`merge-pr --squash`), so `main` gets one commit per ticket. The PR title becomes that commit's subject: write it as an English Conventional Commit.
 
+## Language
+
+Write all documentation in this repo in English: README, ADRs, glossary and any other Markdown file. This overrides any global rule that sets another language for files. The text of the user interface is in Spanish.
+
 ## Agent skills
 
 ### Issue tracker
