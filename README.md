@@ -18,7 +18,7 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
    npm run dev
    ```
 
-3. Open <http://localhost:7104>. The page shows the heading "Dulces Pétalos".
+3. Open <http://localhost:7104>. The page shows the header with the flower logo.
 
 ## Scripts
 
@@ -30,7 +30,7 @@ The code is split into layers, and each layer has its own folder. A folder appea
 
 ```text
 src/
-  app/                 # pages
+  app/                 # pages, design tokens (globals.css), and fonts
   api/                 # api object, one folder per resource
   features/
     products/
