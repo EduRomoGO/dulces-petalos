@@ -9,7 +9,7 @@ TypeScript stays below 6.1 until `typescript-eslint` supports a later version.
 ## Workflow
 
 - Each ticket gets its own branch and its own PR.
-- PRs are integrated with rebase merge, so every commit reaches `main`. Before merging, squash each fix-up commit into the commit it corrects.
+- PRs are integrated with squash merge (`merge-pr --squash`), so `main` gets one commit per ticket. The PR title becomes that commit's subject: write it as an English Conventional Commit.
 
 ## Agent skills
 
