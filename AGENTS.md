@@ -1,6 +1,6 @@
 ## Commands
 
-- `npm run dev`: development server on port 7104, the port registered in `local-apps`. Load that skill to start, stop or move it.
+- `npm run dev`: development server on port 7104.
 - `npm run build`: type check and production build. Next.js rewrites `tsconfig.json` when a setting it needs is missing.
 - `npm start`: serves the last build on port 7104.
 
