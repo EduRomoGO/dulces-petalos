@@ -4,8 +4,6 @@
 - `npm run build`: type check and production build. Next.js rewrites `tsconfig.json` when a setting it needs is missing.
 - `npm start`: serves the last build on port 7104.
 
-TypeScript stays below 6.1 until `typescript-eslint` supports a later version.
-
 ## Workflow
 
 - Each ticket gets its own branch and its own PR.
