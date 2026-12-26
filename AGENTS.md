@@ -1,6 +1,15 @@
-## Dev server
+## Commands
 
-When this project gets a dev server (Next, Vite, Astro, Expo, an HTTP server…), load `local-apps` to register it and take its port from the registry instead of the tool's default.
+- `npm run dev`: development server on port 7104, the port registered in `local-apps`. Load that skill to start, stop or move it.
+- `npm run build`: type check and production build. Next.js rewrites `tsconfig.json` when a setting it needs is missing.
+- `npm start`: serves the last build on port 7104.
+
+TypeScript stays below 6.1 until `typescript-eslint` supports a later version.
+
+## Workflow
+
+- Each ticket gets its own branch and its own PR.
+- PRs are integrated with rebase merge, so every commit reaches `main`. Before merging, squash each fix-up commit into the commit it corrects.
 
 ## Agent skills
 
