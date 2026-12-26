@@ -24,6 +24,25 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
 
 `package.json` defines all the scripts. To know whether a change can be merged, run `npm run check`. GitHub Actions runs the same command on every pull request and on every push to `main`.
 
+## Structure
+
+The code is split into layers, and each layer has its own folder. A folder appears with its first file.
+
+```text
+src/
+  app/                 # pages
+  api/                 # api object, one folder per resource
+  features/
+    products/
+      model/           # Product type and product filter
+      ui/              # product components
+  shared/
+    ui/                # base components with the brand styles
+```
+
+`npm run lint` fails when a file imports from a layer that its own layer cannot use. [The decision about layers](docs/adr/0002-layers-with-one-way-imports.md) lists the allowed imports and explains why.
+
 ## Documentation
 
+- [Glossary](GLOSSARY.md)
 - [Architecture decisions](docs/adr/)
