@@ -1,10 +1,10 @@
 ## Commands
 
-- `npm run dev`: development server on port 7104.
-- `npm run build`: type check and production build. Next.js rewrites `tsconfig.json` when a setting it needs is missing.
-- `npm start`: serves the last build on port 7104.
-- `npm run lint`: checks the format with Prettier, then the code with ESLint. It changes no files, and warnings fail it.
-- `npm run lint:fix`: formats the files and applies ESLint's automatic fixes. It fails if any problem needs a manual fix.
+`package.json` defines all the scripts.
+
+- Run `npm run check` before you open or update a PR. CI runs the same command.
+- Run one test file with `npm test -- <path>`. Each test file sits next to the file it tests, as `<name>.test.ts` or `<name>.test.tsx`.
+- `npm run build` rewrites `tsconfig.json` when a setting that Next.js needs is missing.
 
 ## Workflow
 

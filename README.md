@@ -1,6 +1,6 @@
 # Dulces Pétalos
 
-Web application for the plant catalog of the Dulces Pétalos flower shop, built with Next.js and TypeScript. For now, it only contains the home page.
+Web application for the plant catalog of the Dulces Pétalos flower shop, built with Next.js and TypeScript.
 
 ## Getting started
 
@@ -20,15 +20,9 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
 
 3. Open <http://localhost:7104>. The page shows the heading "Dulces Pétalos".
 
-## Commands
+## Scripts
 
-| Command            | Purpose                                                   |
-| ------------------ | --------------------------------------------------------- |
-| `npm run dev`      | Starts the development server on port 7104.               |
-| `npm run build`    | Checks the types and creates the production build.        |
-| `npm start`        | Serves the build created by `npm run build` on port 7104. |
-| `npm run lint`     | Checks the format with Prettier and the code with ESLint. |
-| `npm run lint:fix` | Formats the files and applies ESLint's automatic fixes.   |
+`package.json` defines all the scripts. To know whether a change can be merged, run `npm run check`. GitHub Actions runs the same command on every pull request and on every push to `main`.
 
 ## Documentation
 
