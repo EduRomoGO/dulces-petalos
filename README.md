@@ -12,13 +12,19 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
    npm ci
    ```
 
-2. Start the development server:
+2. Create the file with the environment variables. `.env.example` explains each one:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-3. Open <http://localhost:7104>. The page shows the header with the flower logo.
+4. Open <http://localhost:7104>. The page shows the header with the flower logo.
 
 ## Storybook
 
