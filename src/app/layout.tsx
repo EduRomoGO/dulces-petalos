@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
+import { DM_Sans, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import "./globals.css";
+
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
+
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {
   title: "Dulces Pétalos",
@@ -8,8 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="es" className={`${nunito.variable} ${dmSans.variable}`}>
+      <body className="bg-neutral-200 font-body text-b1 text-neutral-1000">
+        {children}
+      </body>
     </html>
   );
 }

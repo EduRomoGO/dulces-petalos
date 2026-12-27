@@ -30,7 +30,7 @@ The code is split into layers, and each layer has its own folder. A folder appea
 
 ```text
 src/
-  app/                 # pages
+  app/                 # pages and design tokens (globals.css)
   api/                 # api object, one folder per resource
   features/
     products/

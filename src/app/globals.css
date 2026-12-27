@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * Tokens from the Figma file, with its names. "initial" removes the Tailwind
+ * defaults, so a class outside the design generates no style.
+ */
+@theme {
+  --color-*: initial;
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #f9f9f9;
+  --color-neutral-400: #bbbbbb;
+  --color-neutral-500: #a4a4a4;
+  --color-neutral-800: #606060;
+  --color-neutral-1000: #111111;
+  --color-accent-600: #771e42;
+
+  --text-*: initial;
+  --text-h1: 3rem;
+  --text-h1--line-height: 4.5rem;
+  --text-h1--font-weight: 700;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 3.75rem;
+  --text-h2--font-weight: 700;
+  --text-h3: 2.125rem;
+  --text-h3--line-height: 3.1875rem;
+  --text-h3--font-weight: 700;
+  --text-h4: 1.75rem;
+  --text-h4--line-height: 2.625rem;
+  --text-h4--font-weight: 700;
+  --text-h5: 1.5rem;
+  --text-h5--line-height: 2.25rem;
+  --text-h5--font-weight: 700;
+  --text-h6: 1.25rem;
+  --text-h6--line-height: 1.875rem;
+  --text-h6--font-weight: 500;
+  --text-b1: 1rem;
+  --text-b1--line-height: 1.5rem;
+  --text-b2: 0.875rem;
+  --text-b2--line-height: 1.3125rem;
+  --text-b3: 0.75rem;
+  --text-b3--line-height: 1.125rem;
+  --text-b4: 0.625rem;
+  --text-b4--line-height: 0.9375rem;
+
+  --spacing-3xs: 0.25rem;
+  --spacing-2xs: 0.5rem;
+  --spacing-xs: 1rem;
+  --spacing-s: 1.5rem;
+  --spacing-m: 2rem;
+  --spacing-l: 2.5rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+  --spacing-3xl: 5rem;
+  --spacing-4xl: 6rem;
+
+  --radius-*: initial;
+  --radius-2xs: 0.5rem;
+  --radius-xs: 0.75rem;
+  --radius-s: 1.5rem;
+  --radius-m: 2rem;
+  --radius-l: 3rem;
+  --radius-xl: 4rem;
+  --radius-2xl: 6rem;
+  --radius-3xl: 7.5rem;
+}
+
+@theme inline {
+  --font-*: initial;
+  --font-heading: var(--font-nunito);
+  --font-body: var(--font-dm-sans);
+}
