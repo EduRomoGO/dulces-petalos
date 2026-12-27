@@ -1,40 +1,25 @@
 import { once } from "node:events";
-import { readFile } from "node:fs/promises";
-import { createServer, type ServerResponse } from "node:http";
+import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import path from "node:path";
-// The recorded response of the real API to GET /api/v1/product.
-import products from "./products.json";
+import { imageRoutes } from "./images";
+import { productRoutes } from "./products";
+import { type FakeResponse, NOT_FOUND, SERVER_ERROR } from "./route";
 
 export type FakeApi = Awaited<ReturnType<typeof startFakeApi>>;
 
-const LIST_PATH = "/api/v1/product";
+const routes = [...productRoutes, ...imageRoutes].map((route) => ({
+  ...route,
+  pattern: new URLPattern({ pathname: route.path }),
+}));
 
 export async function startFakeApi() {
-  const image = await readFile(path.join(__dirname, "product.jpeg"));
   let failing = false;
 
-  const server = createServer((request, response) => {
-    const requestPath = request.url ?? "";
-
-    if (failing) {
-      return send(response, 500, "text/plain", "Internal Server Error");
-    }
-    if (requestPath === LIST_PATH) {
-      return sendJson(response, products);
-    }
-    if (
-      products.some(({ imgUrl }) => new URL(imgUrl).pathname === requestPath)
-    ) {
-      return send(response, 200, "image/jpeg", image);
-    }
-
-    const product = products.find(
-      ({ id }) => requestPath === `${LIST_PATH}/${id}`,
-    );
-    return product
-      ? sendJson(response, product)
-      : send(response, 404, "text/plain; charset=utf-8", "Not Found");
+  const server = createServer(({ method = "", url = "" }, response) => {
+    const { status, contentType, body } = failing
+      ? SERVER_ERROR
+      : respond(method, url);
+    response.writeHead(status, { "Content-Type": contentType }).end(body);
   });
 
   server.listen(0, "127.0.0.1");
@@ -58,15 +43,12 @@ export async function startFakeApi() {
   };
 }
 
-function sendJson(response: ServerResponse, body: unknown) {
-  send(response, 200, "application/json; charset=utf-8", JSON.stringify(body));
-}
-
-function send(
-  response: ServerResponse,
-  status: number,
-  contentType: string,
-  body: string | Buffer,
-) {
-  response.writeHead(status, { "Content-Type": contentType }).end(body);
+function respond(method: string, url: string): FakeResponse {
+  for (const route of routes) {
+    const match = route.pattern.exec(url, "http://localhost");
+    if (match && route.method === method) {
+      return route.respond(match.pathname.groups);
+    }
+  }
+  return NOT_FOUND;
 }
