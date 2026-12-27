@@ -1,7 +1,6 @@
 import { Agent } from "undici";
 import { readEnv } from "./env";
-
-const TIMEOUT_MS = 10_000;
+import { TIMEOUT_MS } from "./timeout";
 
 // The agents set the timeouts because Next.js drops an AbortSignal when it
 // refreshes its cache, and does not deduplicate the requests that have one.
