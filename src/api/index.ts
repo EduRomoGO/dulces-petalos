@@ -1,5 +1,5 @@
-import { images } from "./images";
-import { products } from "./products";
+import { images } from "./images/images";
+import { products } from "./products/products";
 
 export type { ApiError, ApiResult } from "./request";
 

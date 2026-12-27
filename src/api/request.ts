@@ -20,7 +20,14 @@ export async function requestJson<Schema extends z.ZodType>(
   const result = await request(path, (response) => response.text());
   if (!result.ok) return result;
 
-  const parsed = schema.safeParse(parseJson(result.data));
+  let body: unknown;
+  try {
+    body = JSON.parse(result.data);
+  } catch (cause) {
+    return fail(path, { type: "invalid-response" }, cause);
+  }
+
+  const parsed = schema.safeParse(body);
   return parsed.success
     ? { ok: true, data: parsed.data }
     : fail(path, { type: "invalid-response" }, parsed.error);
@@ -58,12 +65,4 @@ export function fail(
 ): { ok: false; error: ApiError } {
   console.error(`The API request to ${path} failed`, error, cause);
   return { ok: false, error };
-}
-
-function parseJson(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
 }
