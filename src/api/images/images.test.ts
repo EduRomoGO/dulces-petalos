@@ -1,17 +1,21 @@
 // @vitest-environment node
+import { http, HttpResponse } from "msw";
 import { expect, test, vi } from "vitest";
 import { api } from "@/api";
-import { file, setUpLocalApi } from "../local-api";
+import { FAKE_API_URL, setUpFakeApi } from "../fake-api";
 
-const localApi = setUpLocalApi();
+const fakeApi = setUpFakeApi();
+const IMAGE_URL = `${FAKE_API_URL}/images/orchid.jpeg`;
 
 test("gets an image", async () => {
-  localApi.serve({ "/images/orchid.jpeg": file("image/jpeg", "bytes") });
+  fakeApi.use(http.get(IMAGE_URL, () => image("image/jpeg")));
 
-  const image = await api.images.get("orchid.jpeg");
+  const result = await api.images.get("orchid.jpeg");
 
-  expect(image).toMatchObject({ data: { contentType: "image/jpeg" } });
-  expect(image.ok && new TextDecoder().decode(image.data.bytes)).toBe("bytes");
+  expect(result).toMatchObject({ data: { contentType: "image/jpeg" } });
+  expect(result.ok && new TextDecoder().decode(result.data.bytes)).toBe(
+    "bytes",
+  );
 });
 
 test.each([
@@ -20,20 +24,20 @@ test.each([
   "//other.com/a.jpeg",
   "..",
 ])("rejects the image name %s without a request", async (fileName) => {
-  const listener = vi.fn(file("image/jpeg", "bytes"));
-  localApi.respondWith(listener);
+  const anyRequest = vi.fn(() => image("image/jpeg"));
+  fakeApi.use(http.get("*", anyRequest));
 
   expect(await api.images.get(fileName)).toEqual({
     ok: false,
     error: { type: "not-found" },
   });
-  expect(listener).not.toHaveBeenCalled();
+  expect(anyRequest).not.toHaveBeenCalled();
 });
 
 test.each(["text/html", "image/svg+xml"])(
   "rejects an image with the content type %s",
   async (contentType) => {
-    localApi.respondWith(file(contentType, "<svg></svg>"));
+    fakeApi.use(http.get(IMAGE_URL, () => image(contentType)));
 
     expect(await api.images.get("orchid.jpeg")).toEqual({
       ok: false,
@@ -41,3 +45,9 @@ test.each(["text/html", "image/svg+xml"])(
     });
   },
 );
+
+function image(contentType: string) {
+  return new HttpResponse("bytes", {
+    headers: { "Content-Type": contentType },
+  });
+}
