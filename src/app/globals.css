@@ -69,3 +69,9 @@
   --font-heading: var(--font-nunito);
   --font-body: var(--font-dm-sans);
 }
+
+@layer base {
+  body {
+    @apply bg-neutral-200 font-body text-b1 text-neutral-1000;
+  }
+}

@@ -4,12 +4,17 @@
 
 - Run `npm run check` before you open or update a PR. CI runs the same command.
 - Run one test file with `npm test -- <path>`. Each test file sits next to the file it tests, as `<name>.test.ts` or `<name>.test.tsx`.
+- `npm run storybook` starts Storybook on port 7105. `npm test` also opens every story in Chromium and fails when a story has an accessibility violation.
 - `npm run build` rewrites `tsconfig.json` when a setting that Next.js needs is missing.
 
 ## Workflow
 
 - Each ticket gets its own branch and its own PR.
 - PRs are integrated with squash merge (`merge-pr --squash`), so `main` gets one commit per ticket. The PR title becomes that commit's subject: write it as an English Conventional Commit.
+
+## Stories
+
+Every component that receives its data as props has stories that show all its variants, in `<name>.stories.tsx` next to the component. Pages have no stories, because Storybook support for server components is experimental.
 
 ## Language
 
