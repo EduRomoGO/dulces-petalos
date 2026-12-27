@@ -1,7 +1,7 @@
 export default function HomePage() {
   return (
     <main>
-      <h1 className="font-heading text-h1">Dulces Pétalos</h1>
+      <h1 className="sr-only">Dulces Pétalos</h1>
     </main>
   );
 }
