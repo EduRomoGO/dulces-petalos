@@ -1,5 +1,5 @@
-import { Agent } from "undici";
 import type { z } from "zod";
+import { connectionOptions } from "./connection";
 import { readEnv } from "./env";
 
 export type ApiError =
@@ -12,19 +12,6 @@ export type ApiResult<Data> =
   { ok: true; data: Data } | { ok: false; error: ApiError };
 
 const CACHE_SECONDS = 60 * 60;
-const TIMEOUT_MS = 10_000;
-
-// The agents set the timeouts because Next.js drops an AbortSignal when it
-// refreshes its cache, and does not deduplicate the requests that have one.
-const timeouts = { headersTimeout: TIMEOUT_MS, bodyTimeout: TIMEOUT_MS };
-const strictAgent = new Agent({
-  ...timeouts,
-  connect: { timeout: TIMEOUT_MS },
-});
-const invalidCertificateAgent = new Agent({
-  ...timeouts,
-  connect: { timeout: TIMEOUT_MS, rejectUnauthorized: false },
-});
 
 export async function requestJson<Schema extends z.ZodType>(
   path: string,
@@ -43,18 +30,14 @@ export async function request<Data>(
   path: string,
   readBody: (response: Response) => Promise<Data>,
 ): Promise<ApiResult<Data>> {
-  const env = readEnv();
+  const url = new URL(path, readEnv().API_URL);
   const init = {
-    dispatcher: env.API_ALLOW_INVALID_CERTIFICATE
-      ? invalidCertificateAgent
-      : strictAgent,
-    // A redirect could take the certificate exception to another domain.
-    redirect: "error",
+    ...connectionOptions(),
     next: { revalidate: CACHE_SECONDS },
-  } as const;
+  };
 
   try {
-    const response = await fetch(new URL(path, env.API_URL), init);
+    const response = await fetch(url, init);
 
     if (response.status === 404) {
       return { ok: false, error: { type: "not-found" } };
