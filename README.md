@@ -48,7 +48,11 @@ The tests open every story in Chromium and fail when a story has an accessibilit
 npx playwright install --only-shell chromium
 ```
 
+`npm run check:e2e` builds the application and tests it in Chromium against a fake API, so it needs neither `.env.local` nor the real API. GitHub Actions runs it too. When a test fails, `npx playwright show-report` opens the report, which includes the log of the application. On GitHub, download the report from the `playwright-report` artifact of the run.
+
 ## Structure
+
+The E2E tests and their fake API are in `e2e/`. The application is in `src/`.
 
 The code is split into layers, and each layer has its own folder. A folder appears with its first file.
 
