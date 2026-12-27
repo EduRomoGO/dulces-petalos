@@ -18,7 +18,7 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
    npm run dev
    ```
 
-3. Open <http://localhost:7104>. The page shows the header with the flower logo.
+3. Open <http://localhost:7104>. The page shows the heading "Dulces Pétalos".
 
 ## Scripts
 
