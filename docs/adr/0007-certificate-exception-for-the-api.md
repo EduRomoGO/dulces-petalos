@@ -19,7 +19,7 @@ To delete the code of the exception too:
 1. In `src/api/connection.ts`, delete `invalidCertificateAgent` and always use `strictAgent`.
 2. Delete the variable from `src/api/env.ts` and `.env.example`.
 
-Keep `undici`, because `strictAgent` also sets the [timeouts](0006-cache-api-responses-for-one-hour.md). The image route can stay, because it also works with a valid certificate.
+Keep `undici`, because `strictAgent` also sets the [timeouts](0006-cache-api-responses-with-fetch.md). The image route can stay, because it also works with a valid certificate.
 
 ## Considered options
 

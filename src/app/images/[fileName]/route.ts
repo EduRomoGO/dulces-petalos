@@ -16,7 +16,7 @@ export async function GET(
   return new Response(image.data.bytes, {
     headers: {
       "Content-Type": image.data.contentType,
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
     },
   });

@@ -1,8 +1,8 @@
-# Cache API responses for one hour with `fetch`
+# Cache API responses for five minutes with `fetch`
 
-Every request to the API uses `fetch` with `next: { revalidate: 3600 }`. The catalog changes rarely, and a search filters the cached list without a new request.
+Every request to the API uses `fetch` with `next: { revalidate: 300 }`. The cache protects the API from a request on each visit, and a search filters the cached list without a new request.
 
-A change in the API can take one hour to appear, or longer if nobody visits the page, because Next.js refreshes the data after a visit. Next.js stores only the responses with status `200`, so a failure is never cached.
+After five minutes, the next visit still gets the old data, and Next.js refreshes the data in the background. The visit after that one gets the change. With few visits, a change can therefore take longer than five minutes to appear. Next.js stores only the responses with status `200`, so a failure is never cached.
 
 The timeouts are options of the `undici` agent and not an `AbortSignal`. Next.js drops the signal when it refreshes the cache in the background, so that request would have no timeout of ours. It also stops deduplicating the identical requests of a render when they have a signal. The metadata and the page of a product would then request a missing product twice.
 

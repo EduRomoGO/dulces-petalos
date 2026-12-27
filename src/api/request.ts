@@ -11,7 +11,7 @@ export type ApiError =
 export type ApiResult<Data> =
   { ok: true; data: Data } | { ok: false; error: ApiError };
 
-const CACHE_SECONDS = 60 * 60;
+const CACHE_SECONDS = 5 * 60;
 
 export async function requestJson<Schema extends z.ZodType>(
   path: string,
