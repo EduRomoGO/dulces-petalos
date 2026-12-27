@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { DM_Sans, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/shared/ui/header";
 import "./globals.css";
 
-const nunito = localFont({
-  src: "./fonts/nunito/nunito-latin-wght-normal.woff2",
-  weight: "200 1000",
-  variable: "--font-nunito",
-});
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
 
-const dmSans = localFont({
-  src: "./fonts/dm-sans/dm-sans-latin-wght-normal.woff2",
-  weight: "100 1000",
-  variable: "--font-dm-sans",
-});
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {
   title: "Dulces Pétalos",

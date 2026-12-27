@@ -18,8 +18,4 @@ The numbers come from the project specification, which recorded them on December
 
 `src/app/globals.css` defines the Figma variables as Tailwind tokens and keeps their names. For example, `Spacing/2xs` is `p-2xs` and `Colors/Accent/600` is `bg-accent-600`. The file removes the default colors, text sizes, fonts, and radii of Tailwind, so `bg-red-500` generates no style.
 
-The spacing, radius, and type scales are complete. The colors are only the ones that the two views use, with the value that the Figma inspector shows on each element. The labels in the Foundations page are not reliable: `Neutral/1000` has the label `#333333`, but its value is `#111111`. Before you add a color, read its value from an element.
-
-## Fonts
-
-The Nunito and DM Sans files are in `src/app/fonts/` and `next/font/local` loads them. `next/font/google` downloads the files during the build, so a network failure would break CI.
+The spacing, radius, and type scales are complete. The colors are only the ones that the two views use, with the value that the Figma inspector shows on each element. In the Foundations page, the label of `Neutral/1000` says `#333333`, but the inspector shows `#111111` on the elements that use it. The token follows the elements. Before you add a color, read its value from an element.
