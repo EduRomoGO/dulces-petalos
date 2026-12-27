@@ -35,5 +35,23 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["src/**"],
+    ignores: ["src/shared/ui/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@base-ui/react", "@base-ui/react/*"],
+              message:
+                "Use a component from src/shared/ui. See docs/adr/0004-base-ui-for-shared-components.md.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 ]);
