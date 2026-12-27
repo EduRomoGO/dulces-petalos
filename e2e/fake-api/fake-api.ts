@@ -18,7 +18,7 @@ export async function startFakeApi() {
   const server = createServer(({ method = "", url = "" }, response) => {
     const { status, contentType, body } = failing
       ? SERVER_ERROR
-      : respond(method, url);
+      : findResponse(method, url);
     response.writeHead(status, { "Content-Type": contentType }).end(body);
   });
 
@@ -43,7 +43,7 @@ export async function startFakeApi() {
   };
 }
 
-function respond(method: string, url: string): FakeResponse {
+function findResponse(method: string, url: string): FakeResponse {
   for (const route of routes) {
     const match = route.pattern.exec(url, "http://localhost");
     if (match && route.method === method) {
