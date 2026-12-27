@@ -3,6 +3,7 @@
 `package.json` defines all the scripts.
 
 - Run `npm run check` before you open or update a PR. CI runs the same command.
+- Run `npm run check:e2e` too. It builds the application and runs the tests in `e2e/*.spec.ts`. They import `test` and `expect` from `e2e/test.ts`, which gives each test its own application and its own fake API.
 - Run one test file with `npm test -- <path>`. Each test file sits next to the file it tests, as `<name>.test.ts` or `<name>.test.tsx`.
 - `npm run storybook` starts Storybook on port 7105. `npm test` also opens every story in Chromium and fails when a story has an accessibility violation.
 - `npm run build` rewrites `tsconfig.json` when a setting that Next.js needs is missing.
