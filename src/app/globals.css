@@ -62,6 +62,10 @@
   --radius-xl: 4rem;
   --radius-2xl: 6rem;
   --radius-3xl: 7.5rem;
+
+  --shadow-*: initial;
+  --shadow-300:
+    0 4px 4px -1px rgb(12 12 13 / 5%), 0 4px 4px -1px rgb(12 12 13 / 10%);
 }
 
 @theme inline {

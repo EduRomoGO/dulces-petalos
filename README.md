@@ -24,7 +24,7 @@ You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://githu
    npm run dev
    ```
 
-4. Open <http://localhost:7104>. The page shows the header with the flower logo.
+4. Open <http://localhost:7104>. The page shows the products of the catalog.
 
 ## Storybook
 
