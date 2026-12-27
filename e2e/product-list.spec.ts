@@ -4,11 +4,14 @@ import { expect, test } from "./test";
 test.describe("without JavaScript in the browser", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the server sends every product with its data and its link", async ({
+  test("the server sends the heading and every product with its data and its link", async ({
     page,
   }) => {
     await page.goto("/");
 
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Dulces Pétalos" }),
+    ).toBeVisible();
     const cards = page.getByRole("listitem");
     await expect(cards).toHaveCount(products.length);
     for (const [index, { id, name, binomialName }] of products.entries()) {
