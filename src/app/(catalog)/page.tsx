@@ -4,7 +4,6 @@ import { readSearchText } from "@/features/products/model/urls";
 import { ProductList } from "@/features/products/ui/product-list";
 import { SearchStatus } from "@/features/products/ui/search-status";
 import { PageLayout } from "@/shared/ui/page-layout";
-import { LoadError } from "./load-error";
 import { ProductSearch } from "./product-search";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
@@ -13,11 +12,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const products = await api.products.list();
 
   if (!products.ok) {
-    return (
-      <PageLayout>
-        <LoadError title="No hemos podido cargar el catálogo" />
-      </PageLayout>
-    );
+    throw new Error("The catalog is not available", { cause: products.error });
   }
 
   const filteredProducts = filterProducts(products.data, searchText);

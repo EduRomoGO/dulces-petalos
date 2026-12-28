@@ -136,7 +136,11 @@ test("a product whose photo cannot be served keeps its name, price, and photo bo
 
 test("a customer can retry when the API fails", async ({ api, page }) => {
   api.fail();
-  await page.goto("/");
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(500);
+  expect(await response?.text()).toContain(
+    '<meta name="robots" content="noindex"/>',
+  );
   await expect(
     page.getByRole("heading", { name: "No hemos podido cargar el catálogo" }),
   ).toBeVisible();

@@ -17,6 +17,10 @@ A method returns `{ ok: true, data }` or `{ ok: false, error }`. The `type` of t
 | `http`             | The API answered any other error status, which the error includes                                 |
 | `invalid-response` | The body is not JSON, does not match the schema, has no valid product, or is not an allowed image |
 
-Expected failures are values because TypeScript then makes the caller check `ok` before it reads `data`. Next.js also recommends return values for expected errors, and exceptions for unexpected ones. An error value contains only its type and the HTTP status, so a page that shows it does not reveal internal details. The server log records every failure except `not-found`, which a wrong link can cause.
+Expected failures are values because TypeScript then makes the caller check `ok` before it reads `data`. Next.js also recommends return values for expected errors, and exceptions for unexpected ones. An error value contains only its type and the HTTP status, so it does not reveal internal details. The server log records every failure except `not-found`, which a wrong link can cause.
+
+A page turns the value into what the customer and the crawlers receive. For `not-found` it answers `404`. For any other error it throws, and Next.js answers `500` with `noindex`, so a monitor detects the failure and a search engine does not store it. The list and the detail have their own `error.tsx`, with a message about what did not load and a button that calls `retry`. The files of the list are in the `(catalog)` route group, so that its message does not replace the general one in `src/app/error.tsx`. With data in the cache, the page answers `200` as usual.
+
+The disadvantage is that the HTML of a `500` has no content when the customer enters directly. JavaScript paints the page, including the header, so a browser without JavaScript shows a blank page. We accept it because it needs three things at once: the API is down, the cache has no data, and the browser has no JavaScript.
 
 An invalid environment variable is a configuration mistake, so it throws. `src/instrumentation.ts` checks the variables when the server starts. The build does not need them.
