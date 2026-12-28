@@ -27,7 +27,7 @@ Preconditions:
 
 Steps:
 
-- **Break the API.** Run `npm run -s verify -- api fail` and `npm run -s verify -- goto /`. Then `npm run -s verify -- expect-visible heading "No hemos podido cargar el catálogo"` passes. Save it with `npm run -s verify -- proof product-list/error`.
+- **Break the API.** Run `npm run -s verify -- api fail` and `npm run -s verify -- goto /`. It prints `500`. Then `npm run -s verify -- expect-visible heading "No hemos podido cargar el catálogo"` passes. Save it with `npm run -s verify -- proof product-list/error`.
 - **Retry.** Run `npm run -s verify -- api recover` and `npm run -s verify -- click button "Reintentar"`. The list replaces the error: `npm run -s verify -- expect-count listitem 8`.
 - **Read the cards.** Run `npm run -s verify -- snapshot`. The first card has the link `Orquídea`, `Ophrys tenthredinifera`, and `€4.95`.
 - **Open a card.** Run `npm run -s verify -- click link "Orquídea"`. Then `npm run -s verify -- expect-url /product/ZmGrkLRPXOTpxsU4jjAcv` and `npm run -s verify -- expect-visible heading "Orquídea"` pass.
@@ -44,5 +44,5 @@ Steps:
 - All the photos are the same flat pink image, because the fake API has only one. A grey box is a photo that did not load.
 - The list loads the detail of the visible products in advance, so `api requests` shows `/api/v1/product/<id>` calls that no click made.
 - After one successful load, `api fail` no longer breaks the list. Launch a new session to see the error again.
-- The page with the error answers with status 200.
+- The page with the error answers with status 500, and its HTML has no content until JavaScript runs.
 - `expect-count listitem` counts products only on the list. The detail page has list items of its own.

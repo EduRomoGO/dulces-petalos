@@ -23,7 +23,7 @@ Preconditions:
 
 Steps:
 
-- **Break the API.** Run `npm run -s verify -- api fail` and `npm run -s verify -- goto /product/ZmGrkLRPXOTpxsU4jjAcv`. Then `npm run -s verify -- expect-visible heading "No hemos podido cargar el producto"` passes. Save it with `npm run -s verify -- proof product-detail/error`.
+- **Break the API.** Run `npm run -s verify -- api fail` and `npm run -s verify -- goto /product/ZmGrkLRPXOTpxsU4jjAcv`. It prints `500`. Then `npm run -s verify -- expect-visible heading "No hemos podido cargar el producto"` passes. Save it with `npm run -s verify -- proof product-detail/error`.
 - **Retry.** Run `npm run -s verify -- api recover` and `npm run -s verify -- click button "Reintentar"`. Then `npm run -s verify -- expect-visible heading "Orquídea"` passes.
 - **Open from a search.** Run `npm run -s verify -- goto "/?q=rosa"` and `npm run -s verify -- click link "Rosa de damasco"`. Then `npm run -s verify -- expect-url "/product/ND1elEt4nqZrCeFflDUZ2?q=rosa"` and `npm run -s verify -- expect-visible heading "Rosa de damasco"` pass.
 - **Read the data.** Run `npm run -s verify -- snapshot`. It shows the title `Rosa de damasco | Dulces Pétalos`, `Rosa damascena`, `€10.50`, `Regar 3 veces por semana`, and `Fertilizar con nitrógeno`. Save it with `npm run -s verify -- proof product-detail/data`.
@@ -35,6 +35,6 @@ Steps:
 ## Gotchas
 
 - `api fail` has no effect on a product that is already in the cache, and a visit to the list puts the visible products there.
-- The page with the error answers with status 200. Only a missing product answers with 404.
+- The page with the error answers with status 500, and a missing product with 404.
 - The canonical URL and `og:image` start with `https://dulces-petalos.example`, the `SITE_URL` that `e2e/app.ts` sets.
 - The browser receives photos as WebP. `http` receives JPEG, because it does not ask for WebP.

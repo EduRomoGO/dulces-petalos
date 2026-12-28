@@ -132,12 +132,39 @@ test("a customer can retry when the API fails on the product page", async ({
   page,
 }) => {
   api.fail();
-  await page.goto(`/product/${orchid.id}`);
+  const response = await page.goto(`/product/${orchid.id}`);
 
-  await expect(page).toHaveTitle("Dulces Pétalos");
+  expect(response?.status()).toBe(500);
+  expect(await response?.text()).toContain(
+    '<meta name="robots" content="noindex"/>',
+  );
   await expect(
     page.getByRole("heading", { name: "No hemos podido cargar el producto" }),
   ).toBeVisible();
+
+  api.recover();
+  await page.getByRole("button", { name: "Reintentar" }).click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: orchid.name }),
+  ).toBeVisible();
+});
+
+test("a customer who opens a product from the list can retry when the API fails", async ({
+  api,
+  page,
+  request,
+}) => {
+  // The first request leaves the list in the cache, so only the product fails.
+  await request.get("/");
+  api.fail();
+  await page.goto("/");
+  await page.getByRole("link", { name: orchid.name }).click();
+
+  await expect(
+    page.getByRole("heading", { name: "No hemos podido cargar el producto" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/product/${orchid.id}$`));
 
   api.recover();
   await page.getByRole("button", { name: "Reintentar" }).click();
