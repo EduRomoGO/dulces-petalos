@@ -2,7 +2,8 @@
 
 import { Button } from "@base-ui/react/button";
 import { Input } from "@base-ui/react/input";
-import { type ReactNode, useRef } from "react";
+import { useRef } from "react";
+import { CloseIcon, SearchIcon } from "./icons";
 
 type SearchFieldProps = {
   label: string;
@@ -22,10 +23,7 @@ export function SearchField({ label, value, onValueChange }: SearchFieldProps) {
     <div className="flex items-center gap-2.5 rounded-2xs border border-neutral-400 bg-neutral-100 px-xs py-[calc(var(--spacing-2xs)-1px)] outline-offset-2 outline-accent-600 has-[input:focus-visible]:outline-2">
       <label className="flex min-w-0 grow items-center gap-2.5">
         <span className="sr-only">{label}</span>
-        <Icon className="text-neutral-500">
-          <circle cx="10" cy="10" r="7" />
-          <path d="m21 21-6-6" />
-        </Icon>
+        <SearchIcon className="text-neutral-500" />
         <Input
           ref={inputRef}
           type="search"
@@ -41,33 +39,9 @@ export function SearchField({ label, value, onValueChange }: SearchFieldProps) {
           onClick={clear}
           className="cursor-pointer rounded-full text-neutral-800 outline-accent-600 focus-visible:outline-2"
         >
-          <Icon>
-            <path d="m6 6 12 12M18 6 6 18" />
-          </Icon>
+          <CloseIcon />
         </Button>
       )}
     </div>
-  );
-}
-
-function Icon({
-  className = "",
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={`size-6 shrink-0 ${className}`}
-    >
-      {children}
-    </svg>
   );
 }
