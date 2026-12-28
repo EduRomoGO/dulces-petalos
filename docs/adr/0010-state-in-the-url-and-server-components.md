@@ -11,7 +11,7 @@ Each kind of state lives in one place, matched to how long it lasts and who read
 
 Updating the search text uses `router.replace`, so typing does not add entries to the browser history. When the 300 ms pass, or when the field loses the focus, `ProductSearch` replaces the URL and clears the draft inside `startTransition`, so the draft disappears in the same commit that brings the new search text from the server.
 
-We do not use `useMemo`, `useCallback`, `memo`, or React Compiler, because filtering runs on the server and the search field is the only interactive control on the page.
+We do not use `useMemo`, `useCallback`, `memo`, or React Compiler, because filtering runs on the server and the only interactive controls are the search field and the retry button.
 
 ## Considered options
 
