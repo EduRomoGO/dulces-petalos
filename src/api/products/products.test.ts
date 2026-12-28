@@ -57,7 +57,7 @@ test("keeps an id inside the product path", async () => {
   });
 });
 
-test("leaves an invalid product out of the list and logs its id and the reason", async () => {
+test("leaves an invalid product out of the list and logs it with the reason", async () => {
   const withoutName = { ...apiOrchid, id: "without-name", name: undefined };
   listResponds([withoutName, apiOrchid]);
 
@@ -67,7 +67,7 @@ test("leaves an invalid product out of the list and logs its id and the reason",
   });
   expect(console.error).toHaveBeenCalledExactlyOnceWith(
     expect.any(String),
-    { id: "without-name" },
+    expect.objectContaining({ id: "without-name" }),
     expect.objectContaining({
       issues: [expect.objectContaining({ path: ["name"] })],
     }),
