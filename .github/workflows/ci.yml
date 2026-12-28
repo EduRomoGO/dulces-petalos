@@ -21,7 +21,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
-      - run: npm run check:e2e
+      # Uses the build that check leaves. check:e2e would build again.
+      - run: npx playwright test
       - name: Check that the verification skill still works
         run: |
           npm run -s verify -- launch --reuse-build

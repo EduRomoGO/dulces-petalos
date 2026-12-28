@@ -42,7 +42,7 @@ Storybook shows each component on its own, without the application or the API.
 
 `package.json` defines all the scripts. To know whether a change can be merged, run `npm run check`. GitHub Actions runs the same command on every pull request and on every push to `main`.
 
-The tests open every story in Chromium and fail when a story has an accessibility violation.
+The command also fails when a file, an export, or a dependency has no use. The tests open every story in Chromium and fail when a story has an accessibility violation.
 
 `npm run check:e2e` builds the application and tests it in Chromium against a fake API, so it needs neither `.env.local` nor the real API. These tests also check the accessibility of the complete pages. GitHub Actions runs them too. When a test fails, `npx playwright show-report` opens the report, which includes the log of the application. On GitHub, download the report from the `playwright-report` artifact of the run.
 
@@ -87,7 +87,7 @@ src/
 ## How the project can grow
 
 - **A new API resource** gets a folder in `src/api/` and a property in [the `api` object](docs/adr/0005-api-object-with-errors-as-values.md). The cache, the timeouts, and the errors are already solved there.
-- **A new feature** gets a folder in `src/features/` with its own `model/` and `ui/`. Add both to `allowedImports` in `eslint.config.mjs`, so that the lint also checks their imports.
+- **A new feature** gets a folder in `src/features/` with its own `model/` and `ui/`. The lint checks the imports of every folder in `src/features/`, so a new feature needs no configuration.
 - **A larger catalog** needs pages and a search in the API. The search text is already in the URL, so the page can send it to the API instead of calling `filterProducts`.
 - **Content for each user** needs another cache strategy, because the current one stores responses that every customer shares. [The decision about the cache](docs/adr/0006-cache-api-responses-with-fetch.md) compares the alternative.
 - **Data that changes from the browser** is the reason to review [the decision about state](docs/adr/0010-state-in-the-url-and-server-components.md), which rejects a client cache while the application only reads.

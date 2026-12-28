@@ -1,7 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 import { once } from "node:events";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { createServer, type IncomingMessage } from "node:http";
+import {
+  createServer,
+  type IncomingMessage,
+  type ServerResponse,
+} from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
@@ -9,7 +13,7 @@ import { startApp } from "../../../../e2e/app";
 import { type FakeApi, startFakeApi } from "../../../../e2e/fake-api/fake-api";
 
 type Role = Parameters<Page["getByRole"]>[0];
-type Command = (...args: string[]) => Promise<string>;
+type Command = (...args: string[]) => string | Promise<string>;
 
 const { VERIFY_SESSION_DIRECTORY = "", VERIFY_EVIDENCE_DIRECTORY = "" } =
   process.env;
@@ -46,7 +50,7 @@ async function serveCommands(
   const commands = createCommands(page, api, appUrl);
   const stopped = Promise.withResolvers<void>();
 
-  const server = createServer(async (request, response) => {
+  async function answer(request: IncomingMessage, response: ServerResponse) {
     const [name = "", ...args] = await readCommand(request);
     let ok = true;
     let output = "";
@@ -69,6 +73,10 @@ async function serveCommands(
       `${new Date().toISOString()} ${ok ? "ok  " : "FAIL"} ${JSON.stringify([name, ...args])}\n${output}\n\n`,
     );
     response.writeHead(ok ? 200 : 422).end(output);
+  }
+
+  const server = createServer((request, response) => {
+    void answer(request, response);
   });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -174,7 +182,7 @@ function createCommands(page: Page, api: FakeApi, appUrl: string) {
         const body = type.startsWith("text/") ? await response.text() : "";
         return `${response.status()} ${type}\n${body}`.trim();
       },
-      async api(action) {
+      api(action) {
         if (action === "fail") api.fail();
         else if (action === "recover") api.recover();
         else if (action !== "requests") {
