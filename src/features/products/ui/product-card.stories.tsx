@@ -15,7 +15,7 @@ const orchid = {
 
 const meta = preview.meta({
   component: ProductCard,
-  args: { product: orchid },
+  args: { product: orchid, searchText: "" },
   decorators: [
     (Story) => (
       <div className="max-w-96">
@@ -26,6 +26,15 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story();
+
+export const WithSearch = meta.story({
+  args: { searchText: "orquídea" },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: "Orquídea" }),
+    ).toHaveAttribute("href", "/product/ZmGrkLRPXOTpxsU4jjAcv?q=orqu%C3%ADdea");
+  },
+});
 
 export const LongName = meta.story({
   args: {
