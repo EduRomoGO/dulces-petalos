@@ -3,6 +3,7 @@ import { filterProducts } from "@/features/products/model/filter-products";
 import { readSearchText } from "@/features/products/model/urls";
 import { ProductList } from "@/features/products/ui/product-list";
 import { SearchStatus } from "@/features/products/ui/search-status";
+import { PageLayout } from "@/shared/ui/page-layout";
 import { LoadError } from "./load-error";
 import { ProductSearch } from "./product-search";
 
@@ -13,16 +14,16 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
 
   if (!products.ok) {
     return (
-      <main className="mx-auto max-w-308 px-xs py-xl">
+      <PageLayout>
         <LoadError title="No hemos podido cargar el catálogo" />
-      </main>
+      </PageLayout>
     );
   }
 
   const filteredProducts = filterProducts(products.data, searchText);
 
   return (
-    <main className="mx-auto max-w-308 px-xs py-xl">
+    <PageLayout>
       <div className="flex flex-col gap-xl">
         <h1 className="sr-only">Dulces Pétalos</h1>
         <ProductSearch searchText={searchText} />
@@ -31,6 +32,6 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           <ProductList products={filteredProducts} searchText={searchText} />
         )}
       </div>
-    </main>
+    </PageLayout>
   );
 }
