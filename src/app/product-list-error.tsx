@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { ErrorMessage } from "@/shared/ui/error-message";
 
-export function CatalogError() {
+export function ProductListError() {
   const router = useRouter();
 
   return (

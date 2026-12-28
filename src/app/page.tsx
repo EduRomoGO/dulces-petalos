@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { api } from "@/api";
 import { ProductList } from "@/features/products/ui/product-list";
-import { CatalogError } from "./catalog-error";
+import { ProductListError } from "./product-list-error";
 
 export default async function HomePage() {
   // Without this, the build would request the products from the API.
@@ -16,7 +16,7 @@ export default async function HomePage() {
           <ProductList products={products.data} />
         </>
       ) : (
-        <CatalogError />
+        <ProductListError />
       )}
     </main>
   );
