@@ -10,6 +10,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import { startApp } from "../../../../e2e/app";
+import products from "../../../../e2e/fake-api/data/products.json";
 import { type FakeApi, startFakeApi } from "../../../../e2e/fake-api/fake-api";
 
 type Role = Parameters<Page["getByRole"]>[0];
@@ -185,8 +186,13 @@ function createCommands(page: Page, api: FakeApi, appUrl: string) {
       api(action) {
         if (action === "fail") api.fail();
         else if (action === "recover") api.recover();
-        else if (action !== "requests") {
-          throw new Error("Use: api fail | recover | requests");
+        else if (action === "invalid-product") {
+          const [first, ...others] = products;
+          api.respondToList([{ ...first, name: undefined }, ...others]);
+        } else if (action !== "requests") {
+          throw new Error(
+            "Use: api fail | recover | invalid-product | requests",
+          );
         }
         return action === "requests" ? api.requests().join("\n") : action;
       },
