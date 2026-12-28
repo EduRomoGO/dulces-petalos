@@ -79,7 +79,7 @@ function productMetadata(product: Product): Metadata {
       type: "website",
       siteName: "Dulces Pétalos",
       locale: "es_ES",
-      images: [{ url: product.imgUrl, alt: product.name }],
+      images: [{ url: product.imagePath, alt: product.name }],
     },
   };
 }

@@ -2,9 +2,17 @@ import { expect } from "storybook/test";
 import preview from "../../../../.storybook/preview";
 import photo from "../../../../e2e/fake-api/data/product.jpeg";
 import products from "../../../../e2e/fake-api/data/products.json";
+import { exampleProduct } from "../model/product.example";
 import { ProductList } from "./product-list";
 
-const catalog = products.map((product) => ({ ...product, imgUrl: photo.src }));
+const catalog = products.map(({ id, name, binomialName, price }) => ({
+  ...exampleProduct,
+  id,
+  name,
+  binomialName,
+  price,
+  imagePath: photo.src,
+}));
 
 const meta = preview.meta({
   component: ProductList,

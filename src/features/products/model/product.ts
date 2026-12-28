@@ -3,7 +3,8 @@ export type Product = {
   name: string;
   binomialName: string;
   price: number;
-  imgUrl: string;
+  /** Path on this application, such as "/images/orchid.jpeg". */
+  imagePath: string;
   wateringsPerWeek: number;
   fertilizerType: string;
 };
