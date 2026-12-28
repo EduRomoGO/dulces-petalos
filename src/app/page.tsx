@@ -1,8 +1,9 @@
 import { api } from "@/api";
 import { filterProducts } from "@/features/products/model/filter-products";
+import { readSearchText } from "@/features/products/model/urls";
 import { ProductList } from "@/features/products/ui/product-list";
 import { SearchStatus } from "@/features/products/ui/search-status";
-import { ProductListError } from "./product-list-error";
+import { LoadError } from "./load-error";
 import { ProductSearch } from "./product-search";
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
@@ -13,7 +14,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   if (!products.ok) {
     return (
       <main className="mx-auto max-w-308 px-xs py-xl">
-        <ProductListError />
+        <LoadError title="No hemos podido cargar el catálogo" />
       </main>
     );
   }
@@ -32,11 +33,4 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       </div>
     </main>
   );
-}
-
-function readSearchText(q: string | string[] | undefined): string {
-  if (Array.isArray(q)) {
-    return q[0] ?? "";
-  }
-  return q ?? "";
 }

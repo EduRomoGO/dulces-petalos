@@ -14,8 +14,10 @@ const routes = [...productRoutes, ...imageRoutes].map((route) => ({
 
 export async function startFakeApi() {
   let failing = false;
+  const receivedRequests: string[] = [];
 
   const server = createServer(({ method = "", url = "" }, response) => {
+    receivedRequests.push(`${method} ${url}`);
     const { status, contentType, body } = failing
       ? SERVER_ERROR
       : findResponse(method, url);
@@ -34,6 +36,9 @@ export async function startFakeApi() {
     },
     recover() {
       failing = false;
+    },
+    requests(): readonly string[] {
+      return [...receivedRequests];
     },
     async stop() {
       server.close();

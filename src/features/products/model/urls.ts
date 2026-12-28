@@ -1,3 +1,10 @@
+export function readSearchText(q: string | string[] | undefined): string {
+  if (Array.isArray(q)) {
+    return q[0] ?? "";
+  }
+  return q ?? "";
+}
+
 export function catalogUrl(searchText: string): string {
   return withSearch("/", searchText);
 }

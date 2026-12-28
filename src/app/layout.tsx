@@ -5,7 +5,10 @@ import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Dulces Pétalos",
+  title: {
+    default: "Dulces Pétalos",
+    template: "%s | Dulces Pétalos",
+  },
   description: "Catálogo de plantas de la floristería Dulces Pétalos.",
 };
 

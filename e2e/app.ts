@@ -6,6 +6,7 @@ import path from "node:path";
 
 const ROOT = path.join(__dirname, "..");
 const NEXT_BIN = path.join(ROOT, "node_modules/next/dist/bin/next");
+export const SITE_URL = "https://dulces-petalos.example";
 
 /**
  * Starts the built application with an empty cache of its own. Next.js keeps
@@ -28,7 +29,14 @@ export async function startApp(apiUrl: string) {
   const server = spawn(
     process.execPath,
     [NEXT_BIN, "start", directory, "--port", "0"],
-    { env: { ...process.env, NODE_ENV: "production", API_URL: apiUrl } },
+    {
+      env: {
+        ...process.env,
+        NODE_ENV: "production",
+        API_URL: apiUrl,
+        SITE_URL,
+      },
+    },
   );
   let log = "";
 

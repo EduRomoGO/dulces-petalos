@@ -3,6 +3,7 @@ import { z } from "zod";
 const envSchema = z.object({
   API_URL: z.url({ protocol: /^https?$/ }),
   API_ALLOW_INVALID_CERTIFICATE: z.stringbool().default(false),
+  SITE_URL: z.url({ protocol: /^https?$/ }),
 });
 
 export function readEnv() {
