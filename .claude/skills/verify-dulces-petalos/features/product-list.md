@@ -43,5 +43,5 @@ Steps:
 - The list loads the detail of the visible products in advance, so `api requests` shows `/api/v1/product/<id>` calls that no click made.
 - After one successful load, `api fail` no longer breaks the list. Launch a new session to see the error again.
 - The page with the error answers with status 200.
-- The spinner of a card appears only on a slow network, which the session does not simulate. The tests in `e2e/product-search.spec.ts` cover it.
 - `expect-count listitem` counts products only on the list. The detail page has list items of its own.
+- The spinner of a card appears only on a slow network, which the session does not simulate. The tests in `e2e/product-search.spec.ts` cover it.
