@@ -2,25 +2,28 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { imageRoutes } from "./images";
-import { productRoutes } from "./products";
-import { type FakeResponse, NOT_FOUND, SERVER_ERROR } from "./route";
+import { listRoute, productRoutes } from "./products";
+import {
+  type FakeResponse,
+  NOT_FOUND,
+  type Route,
+  SERVER_ERROR,
+} from "./route";
 
 export type FakeApi = Awaited<ReturnType<typeof startFakeApi>>;
 
-const routes = [...productRoutes, ...imageRoutes].map((route) => ({
-  ...route,
-  pattern: new URLPattern({ pathname: route.path }),
-}));
+const routes = [...productRoutes, ...imageRoutes];
 
 export async function startFakeApi() {
   let failing = false;
+  let changedRoutes: Route[] = [];
   const receivedRequests: string[] = [];
 
   const server = createServer(({ method = "", url = "" }, response) => {
     receivedRequests.push(`${method} ${url}`);
     const { status, contentType, body } = failing
       ? SERVER_ERROR
-      : findResponse(method, url);
+      : findResponse([...changedRoutes, ...routes], method, url);
     response.writeHead(status, { "Content-Type": contentType }).end(body);
   });
 
@@ -37,6 +40,10 @@ export async function startFakeApi() {
     recover() {
       failing = false;
     },
+    /** Answers the list of products with this body. */
+    respondToList(body: unknown) {
+      changedRoutes = [listRoute(body)];
+    },
     requests(): readonly string[] {
       return [...receivedRequests];
     },
@@ -48,9 +55,14 @@ export async function startFakeApi() {
   };
 }
 
-function findResponse(method: string, url: string): FakeResponse {
-  for (const route of routes) {
-    const match = route.pattern.exec(url, "http://localhost");
+function findResponse(
+  candidates: Route[],
+  method: string,
+  url: string,
+): FakeResponse {
+  for (const route of candidates) {
+    const pattern = new URLPattern({ pathname: route.path });
+    const match = pattern.exec(url, "http://localhost");
     if (match && route.method === method) {
       return route.respond(match.pathname.groups);
     }

@@ -93,6 +93,41 @@ test("a card keeps its data and its size when its image fails", async ({
   expect(await card.boundingBox()).toEqual(sizeWithoutImage);
 });
 
+test("the list leaves out an invalid product and shows the others", async ({
+  api,
+  page,
+}) => {
+  const [orchid, ...others] = products;
+  api.respondToList([{ ...orchid, price: "free" }, ...others]);
+
+  const response = await page.goto("/");
+
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("listitem")).toHaveCount(others.length);
+  await expect(page.getByRole("link", { name: "Orquídea" })).toHaveCount(0);
+});
+
+test("a product whose photo cannot be served keeps its name, price, and size", async ({
+  api,
+  page,
+}) => {
+  const [orchid, ...others] = products;
+  api.respondToList([
+    { ...orchid, imgUrl: "https://example.com/photos/orchid.jpeg" },
+    ...others,
+  ]);
+
+  await page.goto("/");
+
+  const [card, nextCard] = await page.getByRole("listitem").all();
+  if (!card || !nextCard) throw new Error("The list needs two cards.");
+  await expect(card.getByRole("link", { name: "Orquídea" })).toBeVisible();
+  await expect(card.getByText("€4.95")).toBeVisible();
+  await expect(card.locator("img")).toHaveJSProperty("naturalWidth", 0);
+  const { height } = (await card.boundingBox()) ?? {};
+  expect(height).toBe((await nextCard.boundingBox())?.height);
+});
+
 test("a customer can retry when the API fails", async ({ api, page }) => {
   api.fail();
   await page.goto("/");

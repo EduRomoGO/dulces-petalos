@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { http, HttpResponse } from "msw";
+import { http, HttpResponse, type JsonBodyType } from "msw";
 import { expect, test } from "vitest";
 import { api } from "@/api";
 import { FAKE_API_URL, setUpFakeApi } from "../fake-api";
@@ -21,6 +21,7 @@ const apiOrchid = {
   heightInCm: 30,
 };
 const expectedOrchid = { ...sameInBoth, imagePath: "/images/orchid.jpeg" };
+const invalidResponse = { ok: false, error: { type: "invalid-response" } };
 
 test("lists the products", async () => {
   fakeApi.use(http.get(LIST_URL, () => HttpResponse.json([apiOrchid])));
@@ -56,16 +57,85 @@ test("keeps an id inside the product path", async () => {
   });
 });
 
-test("rejects a product that lacks a field", async () => {
+test("leaves an invalid product out of the list and logs its id and the reason", async () => {
+  const withoutName = { ...apiOrchid, id: "without-name", name: undefined };
+  listResponds([withoutName, apiOrchid]);
+
+  expect(await api.products.list()).toEqual({
+    ok: true,
+    data: [expectedOrchid],
+  });
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
+    expect.any(String),
+    { id: "without-name" },
+    expect.objectContaining({
+      issues: [expect.objectContaining({ path: ["name"] })],
+    }),
+  );
+});
+
+test.each([
+  ["has no id", { ...apiOrchid, id: undefined }],
+  ["is not an object", null],
+])("leaves out a product that %s", async (_case, item) => {
+  listResponds([item, apiOrchid]);
+
+  expect(await api.products.list()).toEqual({
+    ok: true,
+    data: [expectedOrchid],
+  });
+  expect(console.error).toHaveBeenCalledOnce();
+});
+
+test("accepts an empty list", async () => {
+  listResponds([]);
+
+  expect(await api.products.list()).toEqual({ ok: true, data: [] });
+});
+
+test.each([
+  ["every product is invalid", [{ ...apiOrchid, name: undefined }, null]],
+  ["the response is not a list", { products: [apiOrchid] }],
+])("fails when %s", async (_case, body) => {
+  listResponds(body);
+
+  expect(await api.products.list()).toEqual(invalidResponse);
+});
+
+test("fails when the product that it gets is invalid", async () => {
   fakeApi.use(
-    http.get(LIST_URL, () =>
-      HttpResponse.json([{ ...apiOrchid, name: undefined }]),
+    http.get(PRODUCT_URL, () =>
+      HttpResponse.json({ ...apiOrchid, name: undefined }),
     ),
   );
 
-  expect(await api.products.list()).toEqual({
-    ok: false,
-    error: { type: "invalid-response" },
+  expect(await api.products.get(apiOrchid.id)).toEqual(invalidResponse);
+});
+
+test("accepts a photo with dots in its name", async () => {
+  listResponds([
+    { ...apiOrchid, imgUrl: "https://example.com/images/rosa.v2.jpeg" },
+  ]);
+
+  expect(await api.products.list()).toMatchObject({
+    data: [{ imagePath: "/images/rosa.v2.jpeg" }],
+  });
+  expect(console.error).not.toHaveBeenCalled();
+});
+
+test.each([
+  "https://example.com/photos/orchid.jpeg",
+  "https://example.com/images/2026/orchid.jpeg",
+  "https://example.com/images/orchid",
+])("keeps a product with the photo %s and logs it", async (imgUrl) => {
+  listResponds([{ ...apiOrchid, imgUrl }]);
+
+  expect(await api.products.list()).toMatchObject({
+    data: [{ id: apiOrchid.id, name: apiOrchid.name }],
+  });
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(expect.any(String), {
+    id: apiOrchid.id,
+    imgUrl,
   });
 });
 
@@ -80,3 +150,7 @@ test("accepts a fertilizer that it does not know", async () => {
     data: { fertilizerType: "iron" },
   });
 });
+
+function listResponds(body: JsonBodyType) {
+  fakeApi.use(http.get(LIST_URL, () => HttpResponse.json(body)));
+}

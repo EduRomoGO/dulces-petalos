@@ -1,14 +1,14 @@
 import { type ApiResult, fail, request } from "../request";
+import { isImageFileName } from "./image-path";
 
 type Image = { bytes: ArrayBuffer; contentType: string };
 
-const FILE_NAME = /^[\w-]+\.\w+$/;
 // SVG is missing on purpose: it can run scripts on the application's origin.
 const CONTENT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
 export const images = {
   async get(fileName: string): Promise<ApiResult<Image>> {
-    if (!FILE_NAME.test(fileName)) {
+    if (!isImageFileName(fileName)) {
       return { ok: false, error: { type: "not-found" } };
     }
 

@@ -37,7 +37,9 @@ const USAGE = `Usage: npm run -s verify -- <command>
   snapshot                        print the URL, the title, and the ARIA tree
   proof <feature>/<state>         save a screenshot and an ARIA snapshot
   http <path>                     GET without the browser: status, type, and text body
-  api fail | recover | requests   break or repair the fake API, or list what it received
+  api fail | recover             break or repair the fake API
+  api invalid-product            send the first product of the list without its name
+  api requests                   list what the fake API received
 
 VERIFY_SESSION names the session (default: "default"). Each name has its own instance.`;
 
