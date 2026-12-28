@@ -22,16 +22,16 @@ export function ProductDetail({ product }: ProductDetailProps) {
         />
       </div>
       <div className="flex min-w-0 flex-col gap-s wrap-anywhere">
-        <div className="flex flex-col gap-2xs">
+        <div className="flex flex-col gap-3xs">
           <h1 className="font-heading text-h1">{product.name}</h1>
           <p className="text-neutral-800">{product.binomialName}</p>
         </div>
         <p className="font-heading text-h4">{formatPrice(product.price)}</p>
-        <ul className="flex flex-col gap-2xs pl-2xs text-b2">
-          <li className="flex gap-2xs before:content-['·'_/_'']">
+        <ul className="flex flex-col gap-2xs pl-xs text-b2">
+          <li className="flex before:whitespace-pre before:content-['·_'_/_'']">
             {formatWaterings(product.wateringsPerWeek)}
           </li>
-          <li className="flex gap-2xs before:content-['·'_/_'']">
+          <li className="flex before:whitespace-pre before:content-['·_'_/_'']">
             {formatFertilizer(product.fertilizerType)}
           </li>
         </ul>

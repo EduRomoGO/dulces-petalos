@@ -13,8 +13,8 @@ export function ProductBreadcrumb({
 }: ProductBreadcrumbProps) {
   return (
     <nav aria-label="Ruta de navegación">
-      <ol className="flex flex-wrap items-center gap-2xs text-b1 text-neutral-800">
-        <li className="flex items-center gap-2xs">
+      <ol className="flex flex-wrap items-center gap-3xs text-b1 text-neutral-800">
+        <li className="flex items-center gap-3xs">
           <Link
             href={catalogUrl(searchText)}
             className="rounded-2xs outline-offset-2 outline-accent-600 focus-visible:outline-2"
