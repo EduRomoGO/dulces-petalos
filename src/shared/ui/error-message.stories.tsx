@@ -19,8 +19,18 @@ export const Default = meta.story({
   },
 });
 
+let finishRetry = () => {};
+
 export const Retrying = meta.story({
-  args: { onRetry: () => new Promise<void>(() => {}) },
+  args: {
+    onRetry: () =>
+      new Promise<void>((resolve) => {
+        finishRetry = resolve;
+      }),
+  },
+  // React keeps every later transition pending until this one finishes, so
+  // without this the other stories would show "Reintentando…" too.
+  beforeEach: () => () => finishRetry(),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Reintentar" }));
 
