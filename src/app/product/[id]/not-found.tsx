@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/shared/ui/button-link";
+import { ButtonLink } from "@/shared/ui/button";
 import { PageLayout } from "@/shared/ui/page-layout";
 
 export const metadata: Metadata = {
