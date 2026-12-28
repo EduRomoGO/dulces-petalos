@@ -18,6 +18,11 @@ step() {
   printf '\n==> %s\n' "$1"
 }
 
+# The names of the variables that a file sets, sorted for comm.
+variable_names() {
+  sed -nE 's/^[[:space:]]*(export[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*)[[:space:]]*=.*/\2/p' "$1" | LC_ALL=C sort -u
+}
+
 step "Node $required_node"
 if [ "$(node_major)" != "$required_node" ] && [ -s "$nvm_script" ]; then
   # `npm run` exports npm_config_prefix, and nvm refuses to run with it.
@@ -41,6 +46,11 @@ npm ci
 step "Environment variables"
 if [ -e .env.local ]; then
   echo ".env.local already exists: left as it is"
+  missing=$(LC_ALL=C comm -23 <(variable_names .env.example) <(variable_names .env.local))
+  if [ -n "$missing" ]; then
+    echo "It lacks these variables, which .env.example explains:"
+    printf '%s\n' "$missing" | sed 's/^/  - /'
+  fi
 else
   cp .env.example .env.local
   echo "Created .env.local from .env.example"
