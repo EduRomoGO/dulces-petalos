@@ -6,6 +6,7 @@ The search field on the home page filters the catalog while the customer writes.
 
 - `search-filter` filters by name and by binomial name.
 - `search-enter` applies the search at once with Enter, and also works without JavaScript.
+- `search-pending` covers the magnifying glass with a spinner while a slow search is in progress.
 - `search-clear` removes the search text and shows the complete catalog.
 - `search-empty` shows a message when no product matches.
 - `search-url` restores a search from its URL.
@@ -44,5 +45,5 @@ Steps:
 - With results, the `status` text is only for screen readers, so screenshots do not show it.
 - The search replaces the entry in the browser history. `back` leaves the list instead of undoing the last search.
 - The session has JavaScript, so it does not drive the form that the browser sends without it. The tests in `e2e/product-search.spec.ts` cover it.
-- `fill` sets the whole text at once. The tests in `e2e/product-search.spec.ts` cover slow typing and slow networks.
+- `fill` sets the whole text at once. The tests in `e2e/product-search.spec.ts` cover slow typing, slow networks, and the spinner that a slow network shows.
 - In zsh, a URL with `?` needs quotes.

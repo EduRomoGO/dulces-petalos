@@ -8,6 +8,7 @@ The home page shows every product of the catalog as a card with its name, binomi
 - `list-invalid` leaves out a product with invalid data and shows the others.
 - `list-cards` shows the 8 products with their data.
 - `list-open` opens a product from its card.
+- `list-pending` covers the arrow of the card with a spinner while a slow product opens.
 - `list-columns` shows 1, 2, or 3 columns according to the width of the window.
 - `list-server` sends the complete list in the HTML, for browsers without JavaScript.
 
@@ -46,3 +47,4 @@ Steps:
 - After one successful load, `api fail` no longer breaks the list. Launch a new session to see the error again.
 - The page with the error answers with status 200.
 - `expect-count listitem` counts products only on the list. The detail page has list items of its own.
+- The spinner of a card appears only on a slow network, which the session does not simulate. The tests in `e2e/product-search.spec.ts` cover it.

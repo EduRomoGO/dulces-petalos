@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "@/shared/ui/icons";
 import { formatPrice } from "../model/format-price";
 import type { Product } from "../model/product";
 import { productUrl } from "../model/urls";
+import { ProductLinkStatus } from "./product-link-status";
 
 type ProductCardProps = {
   product: Product;
@@ -21,6 +22,7 @@ export function ProductCard({ product, searchText }: ProductCardProps) {
             className="outline-none after:absolute after:inset-0 after:z-1 after:rounded-m"
           >
             {product.name}
+            <ProductLinkStatus />
           </Link>
         </h2>
         <p className="text-neutral-800">{product.binomialName}</p>

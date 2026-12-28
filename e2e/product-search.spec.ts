@@ -1,7 +1,10 @@
+import type { Page } from "@playwright/test";
 import products from "./fake-api/data/products.json";
 import { expect, test } from "./test";
 
 const SEARCH_LABEL = "Busca en nuestra tienda";
+// It has no role, because the search status already announces the result.
+const PENDING_INDICATOR = "span[aria-hidden]";
 
 test.describe("without JavaScript in the browser", () => {
   test.use({ javaScriptEnabled: false });
@@ -230,6 +233,53 @@ test("searching uses the cached catalog without calling the API again", async ({
   await expect(page.getByRole("link", { name: "Aloe" })).toBeVisible();
 });
 
+test("the search field shows that a search is in progress on a slow network", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const respond = await holdNavigations(page);
+  const indicator = page.getByRole("search").locator(PENDING_INDICATOR);
+  await expect(indicator).toHaveCSS("opacity", "0");
+
+  await page.getByRole("searchbox", { name: SEARCH_LABEL }).fill("rosa");
+
+  await expect(indicator).toHaveCSS("opacity", "1");
+  respond();
+  await expect(page.getByRole("listitem")).toHaveCount(3);
+  await expect(indicator).toHaveCSS("opacity", "0");
+});
+
+for (const { reducedMotion, animation } of [
+  { reducedMotion: "no-preference", animation: "spin" },
+  { reducedMotion: "reduce", animation: "none" },
+] as const) {
+  test(`a card shows that its product is opening, with the ${animation} animation for ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    const respond = await holdNavigations(page);
+    await page.goto("/");
+    const link = page.getByRole("link", { name: "Orquídea" });
+    const indicator = link.locator(PENDING_INDICATOR);
+    await expect(indicator).toHaveCSS("opacity", "0");
+
+    await link.click();
+
+    await expect(indicator).toHaveCSS("opacity", "1");
+    await expect(indicator.locator("span")).toHaveCSS(
+      "animation-name",
+      animation,
+    );
+    await expect(
+      page.getByRole("link", { name: "Aloe" }).locator(PENDING_INDICATOR),
+    ).toHaveCSS("opacity", "0");
+    respond();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Orquídea" }),
+    ).toBeVisible();
+  });
+}
+
 test("a card opens on a slow network when the customer clicks it right after writing", async ({
   page,
 }) => {
@@ -245,3 +295,13 @@ test("a card opens on a slow network when the customer clicks it right after wri
 
   await expect(page).toHaveURL(/\/product\/ZmGrkLRPXOTpxsU4jjAcv$/);
 });
+
+/** Keeps the navigations waiting until the function that it returns is called. */
+async function holdNavigations(page: Page) {
+  const released = Promise.withResolvers<void>();
+  await page.route(/_rsc/, async (route) => {
+    await released.promise;
+    await route.continue();
+  });
+  return released.resolve;
+}
