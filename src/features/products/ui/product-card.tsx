@@ -29,7 +29,7 @@ export function ProductCard({ product, searchText }: ProductCardProps) {
       </div>
       <div className="relative mt-auto h-75 overflow-hidden rounded-s bg-neutral-200">
         <Image
-          src={product.imgUrl}
+          src={product.imagePath}
           // The name next to the photo already says what it shows.
           alt=""
           fill

@@ -5,6 +5,7 @@ The home page shows every product of the catalog as a card with its name, binomi
 ## Sub-features
 
 - `list-error` shows an error with a retry button when the API fails.
+- `list-invalid` leaves out a product with invalid data and shows the others.
 - `list-cards` shows the 8 products with their data.
 - `list-open` opens a product from its card.
 - `list-pending` covers the arrow of the card with a spinner while a slow product opens.
@@ -15,9 +16,9 @@ The home page shows every product of the catalog as a card with its name, binomi
 
 - Open `/`.
 - Choose `Inicio` in the breadcrumb of a product that was opened without a search.
-- Choose `Ver el catálogo` on the page of a missing product.
+- Choose `Ver el catálogo` on the page of a missing product or of an unknown address.
 
-[Product detail](product-detail.md) drives the last entry point.
+[Product detail](product-detail.md) and [Unknown address](unknown-address.md) drive the last entry point.
 
 ## Driving it with verify
 
@@ -36,6 +37,8 @@ Steps:
 - **Tablet.** Run `npm run -s verify -- viewport 768 900` and `npm run -s verify -- proof product-list/tablet`. The screenshot has 2 columns.
 - **Desktop.** Run `npm run -s verify -- viewport 1280 900` and `npm run -s verify -- proof product-list/desktop`. The screenshot has 3 columns.
 - **HTML of the server.** Run `npm run -s verify -- http /`. It prints `200 text/html` and a body that contains `Girasol`, the last product.
+
+- **Invalid product.** Run `npm run -s verify -- stop` and `npm run -s verify -- launch --reuse-build`, because the catalog is already in the cache. Then run `npm run -s verify -- api invalid-product` and `npm run -s verify -- goto /`. It prints `200`, and `npm run -s verify -- expect-count listitem 7` passes. Save it with `npm run -s verify -- proof product-list/invalid`.
 
 ## Gotchas
 

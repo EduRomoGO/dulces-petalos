@@ -18,11 +18,21 @@ test("gets an image", async () => {
   );
 });
 
+test("gets an image with dots in its name", async () => {
+  fakeApi.use(
+    http.get(`${FAKE_API_URL}/images/rosa.v2.jpeg`, () => image("image/jpeg")),
+  );
+
+  expect(await api.images.get("rosa.v2.jpeg")).toMatchObject({ ok: true });
+});
+
 test.each([
   "../api/v1/product",
   "..%2Fsecret.jpeg",
   "//other.com/a.jpeg",
   "..",
+  "a..jpeg",
+  "unavailable",
 ])("rejects the image name %s without a request", async (fileName) => {
   const anyRequest = vi.fn(() => image("image/jpeg"));
   fakeApi.use(http.get("*", anyRequest));
@@ -32,6 +42,7 @@ test.each([
     error: { type: "not-found" },
   });
   expect(anyRequest).not.toHaveBeenCalled();
+  expect(console.error).not.toHaveBeenCalled();
 });
 
 test.each(["text/html", "image/svg+xml"])(

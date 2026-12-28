@@ -2,12 +2,14 @@
 import products from "./data/products.json";
 import { json, NOT_FOUND, type Route } from "./route";
 
+export const listRoute = (body: unknown): Route => ({
+  method: "GET",
+  path: "/api/v1/product",
+  respond: () => json(body),
+});
+
 export const productRoutes: Route[] = [
-  {
-    method: "GET",
-    path: "/api/v1/product",
-    respond: () => json(products),
-  },
+  listRoute(products),
   {
     method: "GET",
     path: "/api/v1/product/:id",

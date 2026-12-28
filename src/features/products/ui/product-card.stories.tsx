@@ -1,17 +1,10 @@
 import { expect, waitFor } from "storybook/test";
 import preview from "../../../../.storybook/preview";
 import photo from "../../../../e2e/fake-api/data/product.jpeg";
+import { exampleProduct } from "../model/product.example";
 import { ProductCard } from "./product-card";
 
-const orchid = {
-  id: "ZmGrkLRPXOTpxsU4jjAcv",
-  name: "Orquídea",
-  binomialName: "Ophrys tenthredinifera",
-  price: 4.95,
-  imgUrl: photo.src,
-  wateringsPerWeek: 1,
-  fertilizerType: "phosphorus",
-};
+const orchid = { ...exampleProduct, imagePath: photo.src };
 
 const meta = preview.meta({
   component: ProductCard,
@@ -52,7 +45,7 @@ export const LongName = meta.story({
 });
 
 export const BrokenImage = meta.story({
-  args: { product: { ...orchid, imgUrl: "/missing.jpeg" } },
+  args: { product: { ...orchid, imagePath: "/missing.jpeg" } },
   play: async ({ canvas, canvasElement }) => {
     const image = canvasElement.querySelector("img");
     await waitFor(() => expect(image).toHaveProperty("complete", true));

@@ -12,7 +12,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
     <article className="grid gap-l md:grid-cols-2 lg:grid-cols-[37.5rem_minmax(0,1fr)]">
       <div className="relative h-62.5 w-full overflow-hidden rounded-m bg-neutral-400/20 md:h-120 lg:h-226.25">
         <Image
-          src={product.imgUrl}
+          src={product.imagePath}
           // The name next to the photo already says what it shows.
           alt=""
           fill
