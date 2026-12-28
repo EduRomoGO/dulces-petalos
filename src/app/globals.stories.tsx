@@ -5,7 +5,7 @@ const colors = [
   { name: "Neutral/100", className: "bg-neutral-100" },
   { name: "Neutral/200", className: "bg-neutral-200" },
   { name: "Neutral/400", className: "bg-neutral-400" },
-  { name: "Neutral/600", className: "bg-neutral-600" },
+  { name: "Neutral/500", className: "bg-neutral-500" },
   { name: "Neutral/800", className: "bg-neutral-800" },
   { name: "Neutral/1000", className: "bg-neutral-1000" },
   { name: "Accent/600", className: "bg-accent-600" },
