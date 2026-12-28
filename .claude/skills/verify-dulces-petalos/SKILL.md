@@ -49,7 +49,7 @@ npm run -s verify -- expect-visible heading "Rosa de damasco"
 - Elements are found by ARIA role and exact accessible name. Run `snapshot` to see the ones on the page.
 - Commands exit with 1 when they fail. The `expect-*` commands wait up to 5 seconds, so use them instead of a sleep.
 - `click`, `fill`, and `press` print the URL at that instant, before the navigation ends. Check the new URL with `expect-url`.
-- `api fail` makes the API answer every request with a 500 until `api recover`. `api invalid-product` sends the first product of the list without its name. `api requests` lists what the application asked for.
+- `api fail` makes the API answer every request with a 500 until `api recover`. `api invalid-product` sends the first product of the list without its name, also until `api recover`. `api requests` lists what the application asked for.
 
 ## Evidence
 

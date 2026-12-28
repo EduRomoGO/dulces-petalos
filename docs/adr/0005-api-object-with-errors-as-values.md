@@ -4,7 +4,7 @@ Server code reads the external API through one object with a property for each r
 
 `api.products.list()` validates each product on its own. It leaves out the invalid ones and logs the `id` and the reason of each, so one wrong product does not empty the shop. When the response is not a list, or when it has products and all are invalid, the result is `invalid-response`, because "no products" would hide the failure. `api.products.get(id)` returns `invalid-response` for an invalid product.
 
-A product keeps its place when its photo has a valid URL that the application cannot serve. The API layer logs it, and the page shows the gray box of a [failed photo](0009-next-image-for-the-product-photos.md). The photo route does not log a rejected name, because any visitor could fill the log with invented ones.
+A product keeps its place when its photo has a valid URL that the application cannot serve. The API layer logs it and gives the product a path that the photo route answers with `404`, because the original path could lead the browser to another site. The page shows the gray box of a [failed photo](0009-next-image-for-the-product-photos.md). The photo route does not log a rejected name, because any visitor could fill the log with invented ones.
 
 `src/api/request.ts` is the only file that calls `fetch`. It sets the base URL and the cache, and it turns each failure into a value. `src/api/connection.ts` adds the timeouts and the [certificate exception](0007-certificate-exception-for-the-api.md). Only the methods of `api` use it.
 

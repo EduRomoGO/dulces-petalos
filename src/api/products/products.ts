@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Product } from "@/features/products/model/product";
-import { isImagePath } from "../images/image-path";
+import { isImagePath, UNAVAILABLE_IMAGE_PATH } from "../images/image-path";
 import { type ApiResult, fail, requestJson } from "../request";
 
 const LIST_PATH = "/api/v1/product";
@@ -51,11 +51,12 @@ function readListedProduct(item: unknown): Product[] {
 // each image from the same path. See src/app/images.
 function readImagePath(id: string, imgUrl: string): string {
   const path = new URL(imgUrl).pathname;
-  if (!isImagePath(path)) {
-    console.error("The application cannot serve the photo of a product", {
-      id,
-      imgUrl,
-    });
-  }
-  return path;
+  if (isImagePath(path)) return path;
+
+  console.error("The application cannot serve the photo of a product", {
+    id,
+    imgUrl,
+  });
+  // The rejected path could lead the browser to another site.
+  return UNAVAILABLE_IMAGE_PATH;
 }

@@ -127,11 +127,12 @@ test.each([
   "https://example.com/photos/orchid.jpeg",
   "https://example.com/images/2026/orchid.jpeg",
   "https://example.com/images/orchid",
+  "https://example.com//other.example/orchid.svg",
 ])("keeps a product with the photo %s and logs it", async (imgUrl) => {
   listResponds([{ ...apiOrchid, imgUrl }]);
 
   expect(await api.products.list()).toMatchObject({
-    data: [{ id: apiOrchid.id, name: apiOrchid.name }],
+    data: [{ name: apiOrchid.name, imagePath: "/images/unavailable" }],
   });
   expect(console.error).toHaveBeenCalledExactlyOnceWith(expect.any(String), {
     id: apiOrchid.id,

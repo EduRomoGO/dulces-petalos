@@ -123,6 +123,7 @@ test("a product whose photo cannot be served keeps its name, price, and size", a
   if (!card || !nextCard) throw new Error("The list needs two cards.");
   await expect(card.getByRole("link", { name: "Orquídea" })).toBeVisible();
   await expect(card.getByText("€4.95")).toBeVisible();
+  await expect(card.locator("img")).toHaveJSProperty("complete", true);
   await expect(card.locator("img")).toHaveJSProperty("naturalWidth", 0);
   const { height } = (await card.boundingBox()) ?? {};
   expect(height).toBe((await nextCard.boundingBox())?.height);
