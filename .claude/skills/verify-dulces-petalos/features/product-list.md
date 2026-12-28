@@ -14,9 +14,9 @@ The home page shows every product of the catalog as a card with its name, binomi
 
 - Open `/`.
 - Choose `Inicio` in the breadcrumb of a product that was opened without a search.
-- Choose `Ver el catálogo` on the page of a missing product.
+- Choose `Ver el catálogo` on the page of a missing product or of an unknown address.
 
-[Product detail](product-detail.md) drives the last entry point.
+[Product detail](product-detail.md) and [Unknown address](unknown-address.md) drive the last entry point.
 
 ## Driving it with verify
 
