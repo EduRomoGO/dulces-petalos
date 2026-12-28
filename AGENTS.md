@@ -8,10 +8,6 @@
 - `npm run storybook` starts Storybook on port 7105. `npm test` also opens every story in Chromium and fails when a story has an accessibility violation.
 - `npm run build` rewrites `tsconfig.json` when a setting that Next.js needs is missing.
 
-## Scope
-
-The scope is limited, but everything that is built behaves as in production. Never lower a decision because the project is a technical test.
-
 ## Design
 
 Figma decides every visual value. Export icons and images from it. When the export is not possible, or when accessibility needs another value, ask before you write the code.
