@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import {
   type SubmitEvent,
-  startTransition,
   useEffect,
   useRef,
   useState,
+  useTransition,
 } from "react";
 import { catalogUrl } from "@/features/products/model/urls";
 import { SearchField } from "@/shared/ui/search-field";
@@ -15,6 +15,7 @@ export function ProductSearch({ searchText }: { searchText: string }) {
   const router = useRouter();
   // The text that the URL does not have yet, or null when both match.
   const [draft, setDraft] = useState<string | null>(null);
+  const [isPending, startSearch] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -27,7 +28,7 @@ export function ProductSearch({ searchText }: { searchText: string }) {
 
   function search(text: string) {
     clearTimeout(timer.current);
-    startTransition(() => {
+    startSearch(() => {
       router.replace(catalogUrl(text), { scroll: false });
       setDraft(null);
     });
@@ -56,6 +57,7 @@ export function ProductSearch({ searchText }: { searchText: string }) {
         name="q"
         label="Busca en nuestra tienda"
         value={draft ?? searchText}
+        isPending={isPending}
         onValueChange={write}
       />
     </form>

@@ -13,6 +13,8 @@ Updating the search text uses `router.replace`, so typing does not add entries t
 
 Search also works without JavaScript, in two cases. A URL that has `q` returns the filtered list from the server. The field is in a native `GET` form with the action `/`, so Enter loads that URL as a new page. With JavaScript, the form does not send: Enter uses the same function as the 300 ms delay. An empty field leads to `/?q=` without JavaScript and to `/` with it, and both show the complete catalog.
 
+A search or a product that takes more than 150 ms shows an indicator over the icon of the field or of the card. `useTransition` and `useLinkStatus` provide that state. There is no `loading.tsx`, because it would send the headers before the page knows whether the product exists, and a missing product would answer `200` instead of `404`.
+
 We do not use `useMemo`, `useCallback`, `memo`, or React Compiler, because filtering runs on the server and the only interactive controls are the search field and the retry button.
 
 ## Considered options

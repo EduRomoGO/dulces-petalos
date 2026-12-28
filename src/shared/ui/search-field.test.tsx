@@ -11,6 +11,7 @@ function StatefulSearchField() {
       name="q"
       label="Busca en nuestra tienda"
       value={value}
+      isPending={false}
       onValueChange={setValue}
     />
   );
