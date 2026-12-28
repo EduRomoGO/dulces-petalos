@@ -44,7 +44,7 @@ Storybook shows each component on its own, without the application or the API.
 
 The tests open every story in Chromium and fail when a story has an accessibility violation.
 
-`npm run check:e2e` builds the application and tests it in Chromium against a fake API, so it needs neither `.env.local` nor the real API. GitHub Actions runs it too. When a test fails, `npx playwright show-report` opens the report, which includes the log of the application. On GitHub, download the report from the `playwright-report` artifact of the run.
+`npm run check:e2e` builds the application and tests it in Chromium against a fake API, so it needs neither `.env.local` nor the real API. These tests also check the accessibility of the complete pages. GitHub Actions runs them too. When a test fails, `npx playwright show-report` opens the report, which includes the log of the application. On GitHub, download the report from the `playwright-report` artifact of the run.
 
 ## Structure
 
