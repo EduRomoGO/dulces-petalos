@@ -32,6 +32,7 @@ test.each([
   "//other.com/a.jpeg",
   "..",
   "a..jpeg",
+  "unavailable",
 ])("rejects the image name %s without a request", async (fileName) => {
   const anyRequest = vi.fn(() => image("image/jpeg"));
   fakeApi.use(http.get("*", anyRequest));

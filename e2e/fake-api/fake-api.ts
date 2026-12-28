@@ -37,10 +37,12 @@ export async function startFakeApi() {
     fail() {
       failing = true;
     },
+    /** Answers again with the recorded data. */
     recover() {
       failing = false;
+      changedRoutes = [];
     },
-    /** Answers the list of products with this body. */
+    /** Answers the list of products with this body until recover() is called. */
     respondToList(body: unknown) {
       changedRoutes = [listRoute(body)];
     },
