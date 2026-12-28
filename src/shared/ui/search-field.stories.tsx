@@ -11,8 +11,10 @@ function StatefulSearchField(props: ComponentProps<typeof SearchField>) {
 const meta = preview.meta({
   component: SearchField,
   args: {
+    name: "q",
     label: "Busca en nuestra tienda",
     value: "",
+    isPending: false,
     onValueChange: () => {},
   },
   render: (args) => <StatefulSearchField {...args} />,
@@ -21,6 +23,10 @@ const meta = preview.meta({
 export const Empty = meta.story();
 
 export const WithText = meta.story({ args: { value: "orquídea" } });
+
+export const Pending = meta.story({
+  args: { value: "orquídea", isPending: true },
+});
 
 export const Focused = meta.story({
   play: async ({ canvas, userEvent }) => {

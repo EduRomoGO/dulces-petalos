@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
+import { connection } from "next/server";
 import { api } from "@/api";
 import { filterProducts } from "@/features/products/model/filter-products";
-import { readSearchText } from "@/features/products/model/urls";
+import { catalogUrl, readSearchText } from "@/features/products/model/urls";
 import { ProductList } from "@/features/products/ui/product-list";
 import { SearchStatus } from "@/features/products/ui/search-status";
 import { PageLayout } from "@/shared/ui/page-layout";
-import { LoadError } from "./load-error";
+import { pageMetadata, SITE_DESCRIPTION, SITE_NAME } from "../page-metadata";
 import { ProductSearch } from "./product-search";
+
+export async function generateMetadata(): Promise<Metadata> {
+  // SITE_URL does not exist during the build.
+  await connection();
+  return pageMetadata({
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    canonical: catalogUrl(""),
+  });
+}
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const { q } = await searchParams;
@@ -13,11 +25,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const products = await api.products.list();
 
   if (!products.ok) {
-    return (
-      <PageLayout>
-        <LoadError title="No hemos podido cargar el catálogo" />
-      </PageLayout>
-    );
+    throw new Error("The catalog is not available", { cause: products.error });
   }
 
   const filteredProducts = filterProducts(products.data, searchText);

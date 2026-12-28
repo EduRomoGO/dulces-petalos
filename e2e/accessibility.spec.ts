@@ -27,6 +27,11 @@ for (const { name, path, heading } of [
     path: "/product/missing-product",
     heading: "No encontramos este producto",
   },
+  {
+    name: "an unknown address",
+    path: "/unknown/address",
+    heading: "No encontramos esta página",
+  },
 ]) {
   test(`${name} has no accessibility violations on desktop and mobile`, async ({
     page,

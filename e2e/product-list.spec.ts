@@ -93,9 +93,54 @@ test("a card keeps its data and its size when its image fails", async ({
   expect(await card.boundingBox()).toEqual(sizeWithoutImage);
 });
 
+test("the list leaves out an invalid product and shows the others", async ({
+  api,
+  page,
+}) => {
+  const [orchid, ...others] = products;
+  api.respondToList([{ ...orchid, price: "free" }, ...others]);
+
+  const response = await page.goto("/");
+
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("listitem")).toHaveCount(others.length);
+  await expect(page.getByRole("link", { name: "Orquídea" })).toHaveCount(0);
+});
+
+test("a product whose photo cannot be served keeps its name, price, and photo box", async ({
+  api,
+  page,
+}) => {
+  const [orchid, ...others] = products;
+  api.respondToList([
+    { ...orchid, imgUrl: "https://example.com/photos/orchid.jpeg" },
+    ...others,
+  ]);
+
+  await page.goto("/");
+
+  const cards = page.getByRole("listitem");
+  const card = cards.nth(0);
+  const photo = card.locator("img");
+  await expect(card.getByRole("link", { name: "Orquídea" })).toBeVisible();
+  await expect(card.getByText("€4.95")).toBeVisible();
+  await expect(photo).toHaveJSProperty("complete", true);
+  await expect(photo).toHaveJSProperty("naturalWidth", 0);
+  // The photo fills its box. The cards of a row always have the same height.
+  const nextPhoto = cards.nth(1).locator("img");
+  await expect(nextPhoto).not.toHaveJSProperty("naturalWidth", 0);
+  const box = await photo.boundingBox();
+  const nextBox = await nextPhoto.boundingBox();
+  expect(box?.height).toBe(nextBox?.height);
+});
+
 test("a customer can retry when the API fails", async ({ api, page }) => {
   api.fail();
-  await page.goto("/");
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(500);
+  expect(await response?.text()).toContain(
+    '<meta name="robots" content="noindex"/>',
+  );
   await expect(
     page.getByRole("heading", { name: "No hemos podido cargar el catálogo" }),
   ).toBeVisible();
