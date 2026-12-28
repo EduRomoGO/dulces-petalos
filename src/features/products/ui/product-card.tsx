@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@/shared/ui/icons";
 import { formatPrice } from "../model/format-price";
 import type { Product } from "../model/product";
 
@@ -31,18 +32,7 @@ export function ProductCard({ product }: { product: Product }) {
           {formatPrice(product.price)}
         </p>
         <span className="absolute right-2xs bottom-2xs flex size-10 items-center justify-center rounded-full bg-neutral-100">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="size-6"
-          >
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
+          <ArrowUpRightIcon />
         </span>
       </div>
     </article>
