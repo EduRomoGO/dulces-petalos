@@ -8,6 +8,14 @@ const meta = preview.meta({
     searchText: "",
     count: 8,
   },
+  decorators: [
+    // Shows the text that the application hides, so that no story is blank.
+    (Story) => (
+      <div className="[&_.sr-only]:not-sr-only [&_.sr-only]:before:text-neutral-800 [&_.sr-only]:before:content-['Screen_readers_only:_']">
+        <Story />
+      </div>
+    ),
+  ],
 });
 
 export const AllProducts = meta.story({
