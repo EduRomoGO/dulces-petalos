@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { filterProducts } from "./filter-products";
 import type { Product } from "./product";
+import { exampleProduct } from "./product.example";
 
 const orchid = createProduct("Orquídea", "Ophrys tenthredinifera");
 const damaskRose = createProduct("Rosa de damasco", "Rosa damascena");
@@ -23,13 +24,5 @@ test.each([
 });
 
 function createProduct(name: string, binomialName: string): Product {
-  return {
-    id: name,
-    name,
-    binomialName,
-    price: 4.95,
-    imgUrl: "https://example.com/product.jpeg",
-    wateringsPerWeek: 1,
-    fertilizerType: "nitrogen",
-  };
+  return { ...exampleProduct, id: name, name, binomialName };
 }

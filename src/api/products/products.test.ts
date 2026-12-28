@@ -7,25 +7,20 @@ import { FAKE_API_URL, setUpFakeApi } from "../fake-api";
 const fakeApi = setUpFakeApi();
 const LIST_URL = `${FAKE_API_URL}/api/v1/product`;
 const PRODUCT_URL = `${LIST_URL}/:id`;
-const apiOrchid = {
+const sameInBoth = {
   id: "ZmGrkLRPXOTpxsU4jjAcv",
   name: "Orquídea",
   binomialName: "Ophrys tenthredinifera",
   price: 4.95,
-  imgUrl: "https://dulces-petalos.jakala.es/images/orchid.jpeg",
   wateringsPerWeek: 1,
   fertilizerType: "phosphorus",
+};
+const apiOrchid = {
+  ...sameInBoth,
+  imgUrl: "https://dulces-petalos.jakala.es/images/orchid.jpeg",
   heightInCm: 30,
 };
-const expectedOrchid = {
-  id: "ZmGrkLRPXOTpxsU4jjAcv",
-  name: "Orquídea",
-  binomialName: "Ophrys tenthredinifera",
-  price: 4.95,
-  imgUrl: "/images/orchid.jpeg",
-  wateringsPerWeek: 1,
-  fertilizerType: "phosphorus",
-};
+const expectedOrchid = { ...sameInBoth, imagePath: "/images/orchid.jpeg" };
 
 test("lists the products", async () => {
   fakeApi.use(http.get(LIST_URL, () => HttpResponse.json([apiOrchid])));
