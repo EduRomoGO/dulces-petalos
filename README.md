@@ -13,7 +13,7 @@ Web application for the plant catalog of the Dulces Pétalos flower shop, built 
    The script needs [nvm](https://github.com/nvm-sh/nvm) or Node 26, the version that `.nvmrc` pins. It does the following:
    - Installs Node 26 with nvm when the terminal uses another version. In that case, run `nvm use` when the script ends.
    - Installs the dependencies.
-   - Creates `.env.local` from `.env.example`, which explains each variable. If `.env.local` exists, the script does not change it.
+   - Creates `.env.local` from `.env.example`, which explains each variable. If `.env.local` exists, the script does not change it and lists the variables that it lacks.
    - Downloads the Chromium version that the tests use.
 
 2. Start the development server:
@@ -24,7 +24,7 @@ Web application for the plant catalog of the Dulces Pétalos flower shop, built 
 
 3. Open <http://localhost:7104>. The page shows the products of the catalog.
 
-After you pull changes, run `npm run setup` to update the dependencies and Chromium.
+After you pull changes, run `npm run setup` to update the dependencies and Chromium, and to see whether `.env.local` lacks a new variable.
 
 ## Storybook
 

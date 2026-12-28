@@ -8,9 +8,14 @@
 - `npm run storybook` starts Storybook on port 7105. `npm test` also opens every story in Chromium and fails when a story has an accessibility violation.
 - `npm run build` rewrites `tsconfig.json` when a setting that Next.js needs is missing.
 
+## Design
+
+Figma decides every visual value. Export icons and images from it. When the export is not possible, or when accessibility needs another value, ask before you write the code.
+
 ## Workflow
 
 - Before you open or update a PR that changes what a customer sees, verify the change with the `verify-dulces-petalos` skill. If the change makes its feature map wrong or incomplete, update the map in the same PR.
+- When a PR changes what a customer or Storybook shows, start both from its branch on free ports and give their URLs with the PR. Ports 7104 and 7105 show `main`.
 - Each ticket gets its own branch and its own PR.
 - PRs are integrated with squash merge (`merge-pr --squash`), so `main` gets one commit per ticket. The PR title becomes that commit's subject: write it as an English Conventional Commit.
 

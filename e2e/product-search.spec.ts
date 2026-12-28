@@ -1,7 +1,10 @@
+import type { Page } from "@playwright/test";
 import products from "./fake-api/data/products.json";
 import { expect, test } from "./test";
 
 const SEARCH_LABEL = "Busca en nuestra tienda";
+// It has no role, because the search status already announces the result.
+const PENDING_INDICATOR = "span[aria-hidden]";
 
 test.describe("without JavaScript in the browser", () => {
   test.use({ javaScriptEnabled: false });
@@ -26,6 +29,25 @@ test.describe("without JavaScript in the browser", () => {
         /\/product\/[^?]+\?q=rosa$/,
       );
     }
+  });
+
+  test("Enter in the search field filters the list", async ({ page }) => {
+    await page.goto("/");
+
+    const search = page
+      .getByRole("search")
+      .getByRole("searchbox", { name: SEARCH_LABEL });
+    await search.fill("rosa");
+    await search.press("Enter");
+
+    await expect(page).toHaveURL(/\/\?q=rosa$/);
+    await expect(page.getByRole("listitem")).toHaveCount(3);
+    await expect(search).toHaveValue("rosa");
+
+    await search.fill("");
+    await search.press("Enter");
+
+    await expect(page.getByRole("listitem")).toHaveCount(products.length);
   });
 
   test("uses the first value when q is repeated in the URL", async ({
@@ -80,6 +102,42 @@ test("filters without accents, keeps focus and the document, updates status and 
     "href",
     "/product/ZmGrkLRPXOTpxsU4jjAcv",
   );
+});
+
+test("Enter searches at once, without a new document, and removes an empty q", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/");
+  // The delay for keystrokes does not end, so only Enter can start the search.
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.evaluate(() => {
+    Object.assign(window, { __sameDocument: true });
+  });
+  const searches: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/") searches.push(url.searchParams.get("q") ?? "");
+  });
+  const search = page.getByRole("searchbox", { name: SEARCH_LABEL });
+
+  await search.fill("rosa");
+  expect(searches).toEqual([]);
+  await search.press("Enter");
+
+  await expect(page).toHaveURL(/\/\?q=rosa$/);
+  await expect(page.getByRole("listitem")).toHaveCount(3);
+  await expect(search).toBeFocused();
+  // Enter must have cancelled the delay for keystrokes.
+  await page.clock.runFor(1_000);
+  expect(searches).toEqual(["rosa"]);
+
+  await search.fill("");
+  await search.press("Enter");
+
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("listitem")).toHaveCount(products.length);
+  expect(await page.evaluate(() => "__sameDocument" in window)).toBe(true);
 });
 
 test("shows a visible message with the search text when no product matches", async ({
@@ -175,6 +233,53 @@ test("searching uses the cached catalog without calling the API again", async ({
   await expect(page.getByRole("link", { name: "Aloe" })).toBeVisible();
 });
 
+test("the search field shows that a search is in progress on a slow network", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const respond = await holdNavigations(page);
+  const indicator = page.getByRole("search").locator(PENDING_INDICATOR);
+  await expect(indicator).toHaveCSS("opacity", "0");
+
+  await page.getByRole("searchbox", { name: SEARCH_LABEL }).fill("rosa");
+
+  await expect(indicator).toHaveCSS("opacity", "1");
+  respond();
+  await expect(page.getByRole("listitem")).toHaveCount(3);
+  await expect(indicator).toHaveCSS("opacity", "0");
+});
+
+for (const { reducedMotion, animation } of [
+  { reducedMotion: "no-preference", animation: "spin" },
+  { reducedMotion: "reduce", animation: "none" },
+] as const) {
+  test(`a card shows that its product is opening, with the ${animation} animation for ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    const respond = await holdNavigations(page);
+    await page.goto("/");
+    const link = page.getByRole("link", { name: "Orquídea" });
+    const indicator = link.locator(PENDING_INDICATOR);
+    await expect(indicator).toHaveCSS("opacity", "0");
+
+    await link.click();
+
+    await expect(indicator).toHaveCSS("opacity", "1");
+    await expect(indicator.locator("span")).toHaveCSS(
+      "animation-name",
+      animation,
+    );
+    await expect(
+      page.getByRole("link", { name: "Aloe" }).locator(PENDING_INDICATOR),
+    ).toHaveCSS("opacity", "0");
+    respond();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Orquídea" }),
+    ).toBeVisible();
+  });
+}
+
 test("a card opens on a slow network when the customer clicks it right after writing", async ({
   page,
 }) => {
@@ -190,3 +295,13 @@ test("a card opens on a slow network when the customer clicks it right after wri
 
   await expect(page).toHaveURL(/\/product\/ZmGrkLRPXOTpxsU4jjAcv$/);
 });
+
+/** Keeps the navigations waiting until the function that it returns is called. */
+async function holdNavigations(page: Page) {
+  const released = Promise.withResolvers<void>();
+  await page.route(/_rsc/, async (route) => {
+    await released.promise;
+    await route.continue();
+  });
+  return released.resolve;
+}
