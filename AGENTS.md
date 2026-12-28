@@ -10,6 +10,7 @@
 
 ## Workflow
 
+- Before you open or update a PR that changes what a customer sees, verify the change with the `verify-dulces-petalos` skill. If the change makes its feature map wrong or incomplete, update the map in the same PR.
 - Each ticket gets its own branch and its own PR.
 - PRs are integrated with squash merge (`merge-pr --squash`), so `main` gets one commit per ticket. The PR title becomes that commit's subject: write it as an English Conventional Commit.
 
