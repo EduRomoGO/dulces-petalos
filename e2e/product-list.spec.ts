@@ -45,6 +45,30 @@ for (const { device, width, columns } of [
   });
 }
 
+for (const { part, selector } of [
+  { part: "photo", selector: "img" },
+  { part: "price", selector: "text=€4.95" },
+  { part: "arrow", selector: "svg" },
+  { part: "binomial name", selector: "text=Ophrys tenthredinifera" },
+]) {
+  test(`a click on the ${part} of a card opens the product`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // The link covers the card, so a click on the element itself would fail.
+    await page
+      .getByRole("listitem")
+      .first()
+      .locator(selector)
+      .click({ force: true });
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Orquídea" }),
+    ).toBeVisible();
+  });
+}
+
 test("a card keeps its data and its size when its image fails", async ({
   api,
   page,

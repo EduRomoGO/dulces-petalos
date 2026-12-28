@@ -1,5 +1,14 @@
 import { expect, test } from "vitest";
-import { catalogUrl, productUrl } from "./urls";
+import { catalogUrl, productUrl, readSearchText } from "./urls";
+
+test.each([
+  ["missing", undefined, ""],
+  ["a single value", "rosa", "rosa"],
+  ["an empty array", [], ""],
+  ["repeated values", ["aloe", "rosa"], "aloe"],
+])("reads the search text when q is %s", (_case, q, expected) => {
+  expect(readSearchText(q)).toBe(expected);
+});
 
 test.each([
   ["empty text", "", "/"],

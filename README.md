@@ -58,7 +58,7 @@ src/
   api/                 # api object, one folder per resource
   features/
     products/
-      model/           # Product type and product filter
+      model/           # Product type, filter, formatting, and URLs
       ui/              # product components
   shared/
     ui/                # base components with the brand styles

@@ -1,7 +1,12 @@
 import preview from "../../../.storybook/preview";
-import { ArrowUpRightIcon, CloseIcon, SearchIcon } from "./icons";
+import {
+  ArrowUpRightIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  SearchIcon,
+} from "./icons";
 
-const icons = { ArrowUpRightIcon, SearchIcon, CloseIcon };
+const icons = { ArrowUpRightIcon, ChevronRightIcon, SearchIcon, CloseIcon };
 
 const meta = preview.meta({});
 
