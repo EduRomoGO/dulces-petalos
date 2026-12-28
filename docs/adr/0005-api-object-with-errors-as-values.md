@@ -2,7 +2,7 @@
 
 Server code reads the external API through one object with a property for each resource, such as `api.products.list()` and `api.products.get(id)`. Each method holds its own path and its own Zod schema, and TypeScript infers the result from the schema. The caller knows neither of them.
 
-`api.products.list()` validates each product on its own. It leaves out the invalid ones and logs the `id` and the reason of each, so one wrong product does not empty the shop. When the response is not a list, or when it has products and all are invalid, the result is `invalid-response`, because "no products" would hide the failure. `api.products.get(id)` returns `invalid-response` for an invalid product.
+`api.products.list()` validates each product on its own. It leaves out the invalid ones and logs each one with the reason, so one wrong product does not empty the shop. When the response is not a list, or when it has products and all are invalid, the result is `invalid-response`, because "no products" would hide the failure. `api.products.get(id)` returns `invalid-response` for an invalid product.
 
 A product keeps its place when its photo has a valid URL that the application cannot serve. The API layer logs it and gives the product a path that the photo route answers with `404`, because the original path could lead the browser to another site. The page shows the gray box of a [failed photo](0009-next-image-for-the-product-photos.md). The photo route does not log a rejected name, because any visitor could fill the log with invented ones.
 
