@@ -17,8 +17,8 @@ export function ProductCard({ product, searchText }: ProductCardProps) {
         <h2 className="font-heading text-h4">
           <Link
             href={productUrl(product.id, searchText)}
-            // The pseudo-element extends the link to the whole card.
-            className="outline-none after:absolute after:inset-0 after:rounded-m"
+            // The pseudo-element extends the link to the whole card, over the photo.
+            className="outline-none after:absolute after:inset-0 after:z-1 after:rounded-m"
           >
             {product.name}
           </Link>
