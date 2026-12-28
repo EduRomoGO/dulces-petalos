@@ -4,27 +4,27 @@ Web application for the plant catalog of the Dulces Pétalos flower shop, built 
 
 ## Getting started
 
-You need Node 26, the version that `.nvmrc` pins. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` at the root of the repository to install and activate it.
-
-1. Install the dependencies:
+1. Prepare the repository:
 
    ```bash
-   npm ci
+   ./scripts/setup.sh
    ```
 
-2. Create the file with the environment variables. `.env.example` explains each one:
+   The script needs [nvm](https://github.com/nvm-sh/nvm) or Node 26, the version that `.nvmrc` pins. It does the following:
+   - Installs Node 26 with nvm when the terminal uses another version. In that case, run `nvm use` when the script ends.
+   - Installs the dependencies.
+   - Creates `.env.local` from `.env.example`, which explains each variable. If `.env.local` exists, the script does not change it.
+   - Downloads the Chromium version that the tests use.
 
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. Start the development server:
+2. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open <http://localhost:7104>. The page shows the products of the catalog.
+3. Open <http://localhost:7104>. The page shows the products of the catalog.
+
+After you pull changes, run `npm run setup` to update the dependencies and Chromium.
 
 ## Storybook
 
@@ -42,11 +42,7 @@ Storybook shows each component on its own, without the application or the API.
 
 `package.json` defines all the scripts. To know whether a change can be merged, run `npm run check`. GitHub Actions runs the same command on every pull request and on every push to `main`.
 
-The tests open every story in Chromium and fail when a story has an accessibility violation. Before you run them for the first time, install the browser:
-
-```bash
-npx playwright install --only-shell chromium
-```
+The tests open every story in Chromium and fail when a story has an accessibility violation.
 
 `npm run check:e2e` builds the application and tests it in Chromium against a fake API, so it needs neither `.env.local` nor the real API. GitHub Actions runs it too. When a test fails, `npx playwright show-report` opens the report, which includes the log of the application. On GitHub, download the report from the `playwright-report` artifact of the run.
 
