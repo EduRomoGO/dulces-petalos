@@ -9,9 +9,14 @@ import { ProductLinkStatus } from "./product-link-status";
 type ProductCardProps = {
   product: Product;
   searchText: string;
+  photoLoading: "eager" | "lazy";
 };
 
-export function ProductCard({ product, searchText }: ProductCardProps) {
+export function ProductCard({
+  product,
+  searchText,
+  photoLoading,
+}: ProductCardProps) {
   return (
     <article className="relative flex h-full flex-col gap-xs rounded-m bg-neutral-100 p-xs shadow-300 outline-offset-2 outline-accent-600 has-[a:focus-visible]:outline-2">
       <div className="flex flex-col gap-2xs wrap-anywhere">
@@ -33,6 +38,7 @@ export function ProductCard({ product, searchText }: ProductCardProps) {
           // The name next to the photo already says what it shows.
           alt=""
           fill
+          loading={photoLoading}
           sizes="(min-width: 75rem) 22rem, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw"
           className="object-cover"
         />

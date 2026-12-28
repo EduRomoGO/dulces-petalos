@@ -113,15 +113,18 @@ test("the pages fit narrow and tablet screens without horizontal scroll", async 
   }
 });
 
-test("the list photos load lazily and the detail photo loads at once", async ({
+test("the first three photos of the list and the detail photo load at once, and the others load lazily", async ({
   page,
 }) => {
   await page.goto("/");
   // Chrome decides how near a lazy photo must be, so the test checks the request.
   const photos = page.getByRole("listitem").locator("img");
   await expect(photos).toHaveCount(products.length);
-  for (const photo of await photos.all()) {
-    await expect(photo).toHaveAttribute("loading", "lazy");
+  for (const [index, photo] of (await photos.all()).entries()) {
+    await expect(photo).toHaveAttribute(
+      "loading",
+      index < 3 ? "eager" : "lazy",
+    );
   }
 
   await page.goto(`/product/${orchid.id}`);

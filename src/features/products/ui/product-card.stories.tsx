@@ -8,7 +8,7 @@ const orchid = { ...exampleProduct, imagePath: photo.src };
 
 const meta = preview.meta({
   component: ProductCard,
-  args: { product: orchid, searchText: "" },
+  args: { product: orchid, searchText: "", photoLoading: "lazy" },
   decorators: [
     (Story) => (
       <div className="max-w-96">
