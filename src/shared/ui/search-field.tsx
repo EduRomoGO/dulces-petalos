@@ -6,12 +6,19 @@ import { useRef } from "react";
 import { CloseIcon, SearchIcon } from "./icons";
 
 type SearchFieldProps = {
+  /** Name of the field when a form sends it. */
+  name: string;
   label: string;
   value: string;
   onValueChange: (value: string) => void;
 };
 
-export function SearchField({ label, value, onValueChange }: SearchFieldProps) {
+export function SearchField({
+  name,
+  label,
+  value,
+  onValueChange,
+}: SearchFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   function clear() {
@@ -27,6 +34,7 @@ export function SearchField({ label, value, onValueChange }: SearchFieldProps) {
         <Input
           ref={inputRef}
           type="search"
+          name={name}
           placeholder={label}
           value={value}
           onValueChange={onValueChange}
