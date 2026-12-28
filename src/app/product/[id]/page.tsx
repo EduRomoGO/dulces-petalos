@@ -12,6 +12,7 @@ import type { Product } from "@/features/products/model/product";
 import { productUrl, readSearchText } from "@/features/products/model/urls";
 import { ProductBreadcrumb } from "@/features/products/ui/product-breadcrumb";
 import { ProductDetail } from "@/features/products/ui/product-detail";
+import { PageLayout } from "@/shared/ui/page-layout";
 
 export async function generateMetadata({
   params,
@@ -42,19 +43,19 @@ export default async function ProductPage({
       notFound();
     }
     return (
-      <main className="mx-auto max-w-308 px-xs py-xl">
+      <PageLayout>
         <LoadError title="No hemos podido cargar el producto" />
-      </main>
+      </PageLayout>
     );
   }
 
   return (
-    <main className="mx-auto max-w-308 px-xs py-xl">
+    <PageLayout>
       <div className="flex flex-col gap-xl">
         <ProductBreadcrumb name={result.data.name} searchText={searchText} />
         <ProductDetail product={result.data} />
       </div>
-    </main>
+    </PageLayout>
   );
 }
 
