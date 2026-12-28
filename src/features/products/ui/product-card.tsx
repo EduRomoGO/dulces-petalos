@@ -3,14 +3,20 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@/shared/ui/icons";
 import { formatPrice } from "../model/format-price";
 import type { Product } from "../model/product";
+import { productUrl } from "../model/urls";
 
-export function ProductCard({ product }: { product: Product }) {
+type ProductCardProps = {
+  product: Product;
+  searchText: string;
+};
+
+export function ProductCard({ product, searchText }: ProductCardProps) {
   return (
     <article className="relative flex h-full flex-col gap-xs rounded-m bg-neutral-100 p-xs shadow-300 outline-offset-2 outline-accent-600 has-[a:focus-visible]:outline-2">
       <div className="flex flex-col gap-2xs wrap-anywhere">
         <h2 className="font-heading text-h4">
           <Link
-            href={`/product/${encodeURIComponent(product.id)}`}
+            href={productUrl(product.id, searchText)}
             // The pseudo-element extends the link to the whole card.
             className="outline-none after:absolute after:inset-0 after:rounded-m"
           >
