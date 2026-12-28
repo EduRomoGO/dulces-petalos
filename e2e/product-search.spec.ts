@@ -107,22 +107,30 @@ test("filters without accents, keeps focus and the document, updates status and 
 test("Enter searches at once, without a new document, and removes an empty q", async ({
   page,
 }) => {
+  await page.clock.install();
   await page.goto("/");
+  // The delay for keystrokes does not end, so only Enter can start the search.
+  await page.clock.pauseAt(Date.now() + 60_000);
   await page.evaluate(() => {
     Object.assign(window, { __sameDocument: true });
-    // The delay for keystrokes never ends, so only Enter can start the search.
-    const setTimeout = window.setTimeout.bind(window);
-    window.setTimeout = ((handler: TimerHandler, delay?: number) =>
-      delay === 300 ? 0 : setTimeout(handler, delay)) as typeof setTimeout;
+  });
+  const searches: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/") searches.push(url.searchParams.get("q") ?? "");
   });
   const search = page.getByRole("searchbox", { name: SEARCH_LABEL });
 
   await search.fill("rosa");
+  expect(searches).toEqual([]);
   await search.press("Enter");
 
   await expect(page).toHaveURL(/\/\?q=rosa$/);
   await expect(page.getByRole("listitem")).toHaveCount(3);
   await expect(search).toBeFocused();
+  // Enter must have cancelled the delay for keystrokes.
+  await page.clock.runFor(1_000);
+  expect(searches).toEqual(["rosa"]);
 
   await search.fill("");
   await search.press("Enter");
