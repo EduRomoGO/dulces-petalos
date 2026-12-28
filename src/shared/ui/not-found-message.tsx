@@ -1,4 +1,4 @@
-import { ButtonLink } from "./button-link";
+import { ButtonLink } from "./button";
 
 type NotFoundMessageProps = { title: string; description: string };
 

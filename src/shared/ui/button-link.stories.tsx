@@ -1,6 +1,6 @@
 import { expect } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { ButtonLink } from "./button-link";
+import { ButtonLink } from "./button";
 
 const meta = preview.meta({
   component: ButtonLink,
