@@ -22,6 +22,13 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
       - run: npm run check:e2e
+      - name: Check that the verification skill still works
+        run: |
+          npm run -s verify -- launch --reuse-build
+          npm run -s verify -- doctor
+          npm run -s verify -- goto /
+          npm run -s verify -- expect-count listitem 8
+          npm run -s verify -- stop
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
