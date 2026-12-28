@@ -11,6 +11,7 @@ The home page shows every product of the catalog as a card with its name, binomi
 - `list-pending` covers the arrow of the card with a spinner while a slow product opens.
 - `list-columns` shows 1, 2, or 3 columns according to the width of the window.
 - `list-server` sends the complete list in the HTML, for browsers without JavaScript.
+- `list-crawlers` gives the crawlers a canonical URL, a sitemap, and `robots.txt`.
 
 ## How to get to it (user POV)
 
@@ -36,12 +37,14 @@ Steps:
 - **Mobile.** Run `npm run -s verify -- viewport 393 852` and `npm run -s verify -- proof product-list/mobile`. The screenshot has 1 column.
 - **Tablet.** Run `npm run -s verify -- viewport 768 900` and `npm run -s verify -- proof product-list/tablet`. The screenshot has 2 columns.
 - **Desktop.** Run `npm run -s verify -- viewport 1280 900` and `npm run -s verify -- proof product-list/desktop`. The screenshot has 3 columns.
+- **Files for the crawlers.** Run `npm run -s verify -- http /robots.txt`. It prints `200 text/plain` and the address of the sitemap. Run `npm run -s verify -- http /sitemap.xml`. It prints `200 application/xml`.
 - **HTML of the server.** Run `npm run -s verify -- http /`. It prints `200 text/html` and a body that contains `Girasol`, the last product.
 
 - **Invalid product.** Run `npm run -s verify -- stop` and `npm run -s verify -- launch --reuse-build`, because the catalog is already in the cache. Then run `npm run -s verify -- api invalid-product` and `npm run -s verify -- goto /`. It prints `200`, and `npm run -s verify -- expect-count listitem 7` passes. Save it with `npm run -s verify -- proof product-list/invalid`.
 
 ## Gotchas
 
+- The canonical URL of the list is always `https://dulces-petalos.example`, also in a search.
 - All the photos are the same flat pink image, because the fake API has only one. A grey box is a photo that did not load.
 - The list loads the detail of the visible products in advance, so `api requests` shows `/api/v1/product/<id>` calls that no click made.
 - After one successful load, `api fail` no longer breaks the list. Launch a new session to see the error again.

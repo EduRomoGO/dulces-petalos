@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { api } from "@/api";
-import { readEnv } from "@/api/env";
+import { pageMetadata } from "@/app/page-metadata";
 import {
   formatFertilizer,
   formatWaterings,
@@ -51,21 +51,14 @@ function productMetadata(product: Product): Metadata {
     `${formatWaterings(product.wateringsPerWeek)}.`,
     `${formatFertilizer(product.fertilizerType)}.`,
   ].join(" ");
-  const canonical = productUrl(product.id, "");
 
   return {
-    metadataBase: new URL(readEnv().SITE_URL),
     title: product.name,
-    description,
-    alternates: { canonical },
-    openGraph: {
+    ...pageMetadata({
       title: product.name,
       description,
-      url: canonical,
-      type: "website",
-      siteName: "Dulces Pétalos",
-      locale: "es_ES",
-      images: [{ url: product.imagePath, alt: product.name }],
-    },
+      canonical: productUrl(product.id, ""),
+      image: { url: product.imagePath, alt: product.name },
+    }),
   };
 }
