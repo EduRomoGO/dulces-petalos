@@ -8,6 +8,7 @@ function StatefulSearchField() {
   const [value, setValue] = useState("");
   return (
     <SearchField
+      name="q"
       label="Busca en nuestra tienda"
       value={value}
       onValueChange={setValue}

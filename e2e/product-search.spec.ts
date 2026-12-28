@@ -28,6 +28,25 @@ test.describe("without JavaScript in the browser", () => {
     }
   });
 
+  test("Enter in the search field filters the list", async ({ page }) => {
+    await page.goto("/");
+
+    const search = page
+      .getByRole("search")
+      .getByRole("searchbox", { name: SEARCH_LABEL });
+    await search.fill("rosa");
+    await search.press("Enter");
+
+    await expect(page).toHaveURL(/\/\?q=rosa$/);
+    await expect(page.getByRole("listitem")).toHaveCount(3);
+    await expect(search).toHaveValue("rosa");
+
+    await search.fill("");
+    await search.press("Enter");
+
+    await expect(page.getByRole("listitem")).toHaveCount(products.length);
+  });
+
   test("uses the first value when q is repeated in the URL", async ({
     page,
   }) => {
@@ -80,6 +99,34 @@ test("filters without accents, keeps focus and the document, updates status and 
     "href",
     "/product/ZmGrkLRPXOTpxsU4jjAcv",
   );
+});
+
+test("Enter searches at once, without a new document, and removes an empty q", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    Object.assign(window, { __sameDocument: true });
+    // The delay for keystrokes never ends, so only Enter can start the search.
+    const setTimeout = window.setTimeout.bind(window);
+    window.setTimeout = ((handler: TimerHandler, delay?: number) =>
+      delay === 300 ? 0 : setTimeout(handler, delay)) as typeof setTimeout;
+  });
+  const search = page.getByRole("searchbox", { name: SEARCH_LABEL });
+
+  await search.fill("rosa");
+  await search.press("Enter");
+
+  await expect(page).toHaveURL(/\/\?q=rosa$/);
+  await expect(page.getByRole("listitem")).toHaveCount(3);
+  await expect(search).toBeFocused();
+
+  await search.fill("");
+  await search.press("Enter");
+
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("listitem")).toHaveCount(products.length);
+  expect(await page.evaluate(() => "__sameDocument" in window)).toBe(true);
 });
 
 test("shows a visible message with the search text when no product matches", async ({

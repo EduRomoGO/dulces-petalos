@@ -11,6 +11,7 @@ function StatefulSearchField(props: ComponentProps<typeof SearchField>) {
 const meta = preview.meta({
   component: SearchField,
   args: {
+    name: "q",
     label: "Busca en nuestra tienda",
     value: "",
     onValueChange: () => {},
